@@ -1,1732 +1,363 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Vibentra - Next-Gen Music Streaming Ecosystem | Where Vibes Connect</title>
-    <meta name="description"
-        content="Vibentra is a next-generation high-fidelity music streaming ecosystem with 100% Real Live Tracks, Firebase Cloud Sync Guard, Permanent Playlist Deletion, 10-Band DSP Equalizer, Sleep Timer, and zero-stutter background playback. Created by SRIVATSAN R.">
-    <link rel="icon" href="./images/vibentra-logo.png" type="image/png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vibentra – Next-Gen Music Streaming Ecosystem | Where Vibes Connect</title>
+<meta name="description" content="Vibentra – Next-Gen Music Streaming Ecosystem | Where Vibes Connect. A free, ad-free music app for Android and web, designed and built by SRIVATSAN R.">
+<link rel="icon" href="./images/vibentra-logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#2F3A17;--olive2:#4C5B22;--moss:#76893A;--pista:#C5E38E;--mint:#E3F1C2;--paper:#F3F7E6;--ink:#1B220D;
+--d:'Syne',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 var(--b);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:.98;letter-spacing:-.03em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:100px 0}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.lbl{font-weight:700;font-size:.9rem;color:var(--moss);margin-bottom:18px;display:block}
+/* nav */
+nav{position:sticky;top:0;z-index:40;background:#F3F7E6ee;backdrop-filter:blur(10px);border-bottom:1.5px solid var(--olive)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px}
+.logo{display:flex;gap:10px;align-items:center;font:800 1.2rem var(--d)}
+.logo img{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--olive)}
+.nl{display:flex;gap:30px;font-weight:500}
+.nl a{position:relative}
+.nl a::after{content:"";position:absolute;left:0;bottom:-3px;height:2px;width:0;background:var(--olive);transition:width .25s}
+.nl a:hover::after{width:100%}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:13px 26px;border-radius:99px;border:1.5px solid var(--olive);font-weight:700;background:none;color:var(--olive);cursor:pointer;font-family:var(--b);font-size:.95rem;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--olive);color:var(--pista);transform:translateY(-2px)}
+.btn.fill{background:var(--olive);color:var(--pista)}
+.btn.fill:hover{background:var(--pista);color:var(--olive)}
+/* hero */
+.hero{padding:60px 0 70px;position:relative;overflow:hidden}
+.big{font-size:clamp(3rem,13vw,11rem);color:var(--olive);display:flex;overflow:hidden;padding-bottom:.06em}
+.big span{display:inline-block;transform:translateY(105%);transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+.loaded .big span{transform:none}
+.hero .row{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;margin-top:34px;align-items:start}
+.hero p.lead{font-size:1.3rem;max-width:30ch;line-height:1.45}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+dl{display:grid;grid-template-columns:auto 1fr;gap:10px 30px;border-top:1.5px solid var(--olive);padding-top:18px;font-size:.95rem}
+dt{color:var(--moss);font-weight:700}
+/* index list */
+.dark{background:var(--olive);color:var(--mint);border-radius:44px 44px 0 0}
+.dark h2{font-size:clamp(2.2rem,5vw,4rem);color:var(--pista);max-width:14ch;margin-bottom:54px}
+.idx{display:grid;grid-template-columns:1.1fr 1fr;gap:50px}
+.rows{list-style:none;border-top:1.5px solid var(--olive2)}
+.rows li{border-bottom:1.5px solid var(--olive2)}
+.rows button{width:100%;display:flex;justify-content:space-between;gap:20px;align-items:center;padding:26px 6px;background:none;border:0;color:var(--mint);font:800 clamp(1.4rem,2.6vw,2.1rem)/1.1 var(--d);letter-spacing:-.02em;text-align:left;cursor:pointer;transition:padding .3s,color .3s}
+.rows button small{font:500 .85rem var(--b);color:var(--moss);letter-spacing:0;white-space:nowrap}
+.rows button:hover,.rows button.on{color:var(--pista);padding-left:22px}
+.rows button.on small{color:var(--pista)}
+.prev{position:sticky;top:100px;align-self:start;background:var(--pista);color:var(--ink);border-radius:30px;padding:34px;min-height:380px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:8px 8px 0 var(--olive2)}
+.prev h3{font-size:1.9rem;margin-bottom:12px}
+.prev p{max-width:36ch;color:var(--olive)}
+.viz{height:130px;display:flex;align-items:end;gap:6px}
+.viz i{flex:1;background:var(--olive);border-radius:6px 6px 0 0;transition:height .6s cubic-bezier(.3,1.4,.5,1)}
+/* stack */
+.stack{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1.5px solid var(--olive);border-radius:28px;overflow:hidden}
+.stack div{padding:30px 26px;border-right:1.5px solid var(--olive);transition:background .3s}
+.stack div:last-child{border:0}
+.stack div:hover{background:var(--mint)}
+.stack h3{font-size:1.5rem;margin-bottom:8px}
+.stack p{font-size:.95rem;color:var(--olive2)}
+h2.s{font-size:clamp(2.2rem,5vw,4rem);color:var(--olive);margin-bottom:46px;max-width:14ch}
+/* creator */
+.cr{display:grid;grid-template-columns:340px 1fr;gap:60px;align-items:center}
+.cr img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:200px 200px 28px 28px;border:2px solid var(--olive);box-shadow:10px 10px 0 var(--pista);background:var(--mint)}
+.cr p{font-size:1.15rem;max-width:46ch;margin:20px 0 28px;color:var(--olive2)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.tags span{padding:6px 16px;border-radius:99px;background:var(--pista);border:1.5px solid var(--olive);font-weight:700;font-size:.85rem}
+/* get */
+.get{background:var(--pista);border:2px solid var(--olive);border-radius:40px;padding:56px;display:grid;grid-template-columns:1.1fr 1fr;gap:50px;box-shadow:10px 10px 0 var(--olive)}
+.get h2{font-size:clamp(2.2rem,5vw,4rem);color:var(--olive)}
+.get p{margin:16px 0 26px;color:var(--olive);max-width:34ch}
+.get ol{list-style:none;display:grid;gap:18px;counter-reset:n;align-self:center}
+.get li{counter-increment:n;display:flex;gap:16px}
+.get li::before{content:counter(n);flex:none;width:34px;height:34px;border-radius:50%;background:var(--olive);color:var(--pista);font-weight:700;display:grid;place-items:center}
+.get li b{display:block}
+footer{padding:44px 0;border-top:1.5px solid var(--olive);margin-top:100px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.92rem}
+@media(max-width:900px){.nl{display:none}.hero .row,.idx,.cr,.get{grid-template-columns:1fr}.stack{grid-template-columns:1fr 1fr}.stack div{border-bottom:1.5px solid var(--olive)}.get{padding:32px}section{padding:70px 0}.cr img{max-width:300px}.prev{position:static}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
-    <!-- Open Graph Metadata -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Vibentra - Next-Gen Music Streaming Ecosystem">
-    <meta property="og:description"
-        content="Where Vibes Connect. High-fidelity audio streaming with 10-Band Equalizer, Vinyl Turntable, and Android Home Widgets.">
-    <meta property="og:image" content="./images/vibentra-logo.png">
+.toast{position:fixed;left:24px;bottom:24px;z-index:60;display:flex;align-items:center;gap:16px;max-width:520px;background:var(--paper);border:2px solid var(--olive);border-radius:28px;padding:14px 18px;box-shadow:6px 6px 0 var(--pista);transform:translateY(160%);transition:transform .5s cubic-bezier(.2,.9,.2,1)}
+.toast.show{transform:none}
+.ring{position:relative;width:48px;height:48px;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:4}
+.ring .bg{stroke:var(--mint)}
+.ring .fg{stroke:var(--olive);stroke-dasharray:125.7;stroke-dashoffset:0;transition:stroke-dashoffset 1s linear}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 .85rem var(--d)}
+.toast p{font-size:.88rem;line-height:1.35;color:var(--olive)}
+.toast p strong{display:block;font-family:var(--d);font-size:.98rem;color:var(--ink)}
+.toast .btn{padding:9px 16px;font-size:.82rem;white-space:nowrap}
+.x{background:none;border:1.5px solid var(--olive);border-radius:50%;width:32px;height:32px;cursor:pointer;color:var(--olive);font-size:1rem;flex:none}
+.x:hover{background:var(--olive);color:var(--pista)}
+@media(max-width:600px){.toast{left:12px;right:12px;bottom:12px;flex-wrap:wrap}}
 
-    <!-- Google Fonts: Unbounded, Outfit, Inter & JetBrains Mono -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600;700;800&family=Outfit:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap"
-        rel="stylesheet">
+.ab{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center}
+.ab .art{background:var(--pista);border:2px solid var(--olive);border-radius:36px;box-shadow:10px 10px 0 var(--olive);padding:40px;display:grid;place-items:center;aspect-ratio:1;max-width:460px;position:relative}
+.ab .art img{width:62%;border-radius:32%;border:2px solid var(--olive);box-shadow:6px 6px 0 var(--olive2)}
+.ab .art span{position:absolute;background:var(--paper);border:1.5px solid var(--olive);border-radius:99px;padding:6px 14px;font-weight:700;font-size:.82rem}
+.ab .art span:nth-of-type(1){top:7%;left:6%}.ab .art span:nth-of-type(2){bottom:9%;right:5%}.ab .art span:nth-of-type(3){bottom:18%;left:4%}
+.ab p{font-size:1.1rem;color:var(--olive2);max-width:50ch;margin-bottom:18px}
+.rel{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.rel div{border:1.5px solid var(--olive);border-radius:26px;padding:28px;background:var(--mint);transition:transform .25s,box-shadow .25s}
+.rel div:hover{transform:translate(-3px,-3px);box-shadow:6px 6px 0 var(--olive)}
+.rel h3{font-size:1.35rem;margin-bottom:12px}
+.rel ul{list-style:none;display:grid;gap:8px;font-size:.93rem;color:var(--olive2)}
+.rel li::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--moss);margin-right:10px}
+.faq{max-width:860px}
+.faq details{border-bottom:1.5px solid var(--olive)}
+.faq details:first-of-type{border-top:1.5px solid var(--olive)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 4px;font:800 clamp(1.15rem,2vw,1.5rem)/1.2 var(--d);letter-spacing:-.02em;transition:color .2s,padding .25s}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--olive);display:grid;place-items:center;font:700 1.3rem var(--b);transition:transform .3s,background .3s}
+.faq summary:hover{padding-left:14px}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--pista)}
+.faq details p{padding:0 4px 26px;color:var(--olive2);max-width:62ch}
+@media(max-width:900px){.ab{grid-template-columns:1fr}.rel{grid-template-columns:1fr}}
+.logo img.broken,.art img.broken{visibility:hidden}
+.tag{font:800 clamp(1.05rem,2.3vw,1.6rem)/1.3 var(--d);letter-spacing:-.01em;color:var(--olive2);margin-top:20px;max-width:34ch}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--olive);background:none;cursor:pointer;position:relative;flex:none}
+.burger span{position:absolute;left:12px;right:12px;height:2px;background:var(--olive);transition:transform .3s,top .3s}
+.burger span:nth-child(1){top:18px}.burger span:nth-child(2){top:26px}
+.burger[aria-expanded=true] span:nth-child(1){top:22px;transform:rotate(45deg)}
+.burger[aria-expanded=true] span:nth-child(2){top:22px;transform:rotate(-45deg)}
+.menu{display:none;flex-direction:column;background:var(--paper);border-bottom:1.5px solid var(--olive);padding:6px 20px 18px}
+.menu a{padding:14px 4px;font:800 1.3rem var(--d);border-bottom:1px solid var(--mint)}
+.menu.open{display:flex}
+img{max-width:100%}
+@media(max-width:900px){.burger{display:block}.nav-gap{gap:10px}nav .wrap{gap:10px}.navapk{margin-left:auto;padding:10px 18px;font-size:.85rem}
+  .hero{padding:40px 0 50px}.dark{border-radius:28px 28px 0 0}.prev{min-height:300px}.ab .art{margin:0 auto}}
+@media(max-width:600px){.wrap{padding:0 20px}section{padding:56px 0}.stack{grid-template-columns:1fr}.stack div{border-right:0}
+ .rows button{flex-direction:column;align-items:flex-start;gap:6px;padding:20px 4px}.rows button small{white-space:normal}
+ .get{padding:26px 22px;border-radius:28px;box-shadow:6px 6px 0 var(--olive)}.hero .row{gap:28px}dl{grid-template-columns:1fr;gap:2px 0}dt{margin-top:10px}
+ .btn{padding:12px 20px}.cta .btn{flex:1 1 auto;justify-content:center}.prev{padding:24px;border-radius:24px}.cr img{border-radius:150px 150px 24px 24px}
+ .ab .art{padding:26px}.faq summary{padding:20px 2px}.navapk{display:none}.burger{margin-left:auto}footer .wrap{flex-direction:column}}
 
-    <!-- FontAwesome 6.5.1 Pro/Free Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Custom Portfolio Stylesheet -->
-    <link rel="stylesheet" href="./style.css">
+.prog{position:fixed;top:0;left:0;right:0;height:4px;background:var(--moss);transform-origin:0 50%;transform:scaleX(0);z-index:80}
+nav .wrap{transition:height .3s}nav.scrolled .wrap{height:56px}nav.scrolled{box-shadow:0 6px 0 #C5E38E88}
+.btn{position:relative;overflow:hidden}
+.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 35%,#ffffff66 50%,transparent 65%);transform:translateX(-130%);pointer-events:none}
+.btn:hover::before{transform:translateX(130%);transition:transform .7s}
+.tick{background:var(--olive);color:var(--pista);overflow:hidden;transform:rotate(-1.2deg);margin:10px -20px 0;border-block:2px solid var(--ink)}
+.trk{display:flex;width:max-content;animation:mq 26s linear infinite}
+.tick:hover .trk{animation-play-state:paused}
+.trk span{font:800 clamp(1.1rem,2.2vw,1.6rem) var(--d);padding:16px 26px;white-space:nowrap}
+.trk span::after{content:"\2726";margin-left:52px;color:var(--moss)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1.5px solid var(--olive);border-radius:28px;overflow:hidden;background:var(--mint)}
+.stats div{padding:30px 26px;border-right:1.5px solid var(--olive)}.stats div:last-child{border:0}
+.stats b{display:block;font:800 clamp(2.2rem,5vw,3.8rem)/1 var(--d);color:var(--olive);letter-spacing:-.03em}
+.stats span{font-weight:700;color:var(--moss);font-size:.92rem}
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.cr>img.rv{transform:translateY(34px) scale(.92)}
+.swap{animation:swp .5s cubic-bezier(.2,.9,.2,1)}
+@keyframes swp{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
+.faq details[open] p{animation:swp .45s both}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1.5px solid var(--olive)}.stats div{padding:22px 18px}.tick{margin-inline:-30px}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}}
+</style>
 </head>
-
 <body>
-    <!-- Top Scroll Progress Bar -->
-    <div class="scroll-progress-bar" id="scrollProgressBar"></div>
-
-    <!-- Mouse Ambient Spotlight Glow -->
-    <div class="cursor-glow" id="cursorGlow"></div>
-
-    <!-- Luxury Velvet Film Grain Noise Texture -->
-    <div class="noise-overlay"></div>
-
-    <!-- Ambient Liquid Aurora Glow Orbs & Soundwave Canvas -->
-    <div class="ambient-background">
-        <canvas id="soundwaveCanvas" class="soundwave-canvas"></canvas>
-        <div class="glow-orb orb-1"></div>
-        <div class="glow-orb orb-2"></div>
-        <div class="glow-orb orb-3"></div>
-        <div class="glow-orb orb-4"></div>
-        <div class="grid-overlay"></div>
-    </div>
-
-    <!-- Navigation Header Bar -->
-    <header class="navbar" id="navbar">
-        <div class="nav-container">
-            <a href="#about" class="brand-logo">
-                <div class="logo-wrapper">
-                    <img src="./images/vibentra-logo.png" alt="Vibentra Logo">
-                </div>
-                <div class="brand-text-col">
-                    <span class="brand-name">VIBENTRA</span>
-                    <span class="brand-sub">Music Ecosystem</span>
-                </div>
-            </a>
-
-            <nav class="nav-links">
-                <a href="#about" class="nav-link active">About</a>
-                <a href="#showcase" class="nav-link">Showcase</a>
-                <a href="#features" class="nav-link">Features</a>
-                <a href="#demo" class="nav-link">Turntable</a>
-                <a href="#architecture" class="nav-link">Architecture</a>
-                <a href="#developer" class="nav-link">Creator</a>
-                <a href="#download" class="nav-link">Download</a>
-                <a href="#faq" class="nav-link">FAQ</a>
-                <a href="#releases" class="nav-link">Releases</a>
-            </nav>
-
-            <div class="nav-actions">
-                <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-github">
-                    <i class="fa-brands fa-github"></i>
-                    <span>GitHub</span>
-                </a>
-                <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"
-                    class="btn btn-primary glow-btn">
-                    <i class="fa-solid fa-play"></i>
-                    <span>Launch App</span>
-                </a>
-            </div>
-
-            <button class="mobile-toggle" id="mobileMenuBtn" aria-label="Toggle Navigation">
-                <i class="fa-solid fa-bars"></i>
-            </button>
-        </div>
-    </header>
-
-    <!-- Mobile Navigation Drawer Overlay -->
-    <div class="drawer-overlay" id="drawerOverlay"></div>
-
-    <!-- Mobile Navigation Drawer -->
-    <div class="mobile-drawer" id="mobileDrawer">
-        <div class="drawer-header">
-            <div class="brand-logo">
-                <div class="logo-wrapper">
-                    <img src="./images/vibentra-logo.png" alt="Vibentra">
-                </div>
-                <div class="brand-text-col">
-                    <span class="brand-name">VIBENTRA</span>
-                    <span class="brand-sub">Music Ecosystem</span>
-                </div>
-            </div>
-            <button class="drawer-close" id="drawerCloseBtn" aria-label="Close menu"><i
-                    class="fa-solid fa-xmark"></i></button>
-        </div>
-        <div class="drawer-links">
-            <a href="#about" class="drawer-link"><i class="fa-solid fa-house"></i> About</a>
-            <a href="#showcase" class="drawer-link"><i class="fa-solid fa-layer-group"></i> Showcase</a>
-            <a href="#features" class="drawer-link"><i class="fa-solid fa-sparkles"></i> Feature Hub</a>
-            <a href="#demo" class="drawer-link"><i class="fa-solid fa-compact-disc"></i> Turntable Demo</a>
-            <a href="#architecture" class="drawer-link"><i class="fa-solid fa-microchip"></i> Architecture</a>
-            <a href="#developer" class="drawer-link"><i class="fa-solid fa-user-astronaut"></i> Creator Bio</a>
-            <a href="#download" class="drawer-link"><i class="fa-brands fa-android"></i> Android Install</a>
-            <a href="#faq" class="drawer-link"><i class="fa-solid fa-circle-question"></i> FAQ & Guide</a>
-            <a href="#releases" class="drawer-link"><i class="fa-solid fa-code-branch"></i> Releases (v1.4.3)</a>
-        </div>
-        <div class="drawer-actions">
-            <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"
-                class="btn btn-primary btn-full glow-btn">
-                <i class="fa-solid fa-globe"></i> Launch Web App
-            </a>
-            <a href="vibentra.apk" download="vibentra.apk" class="btn btn-apk btn-full">
-                <i class="fa-brands fa-android"></i> Download APK (60 MB)
-            </a>
-            <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"
-                class="btn btn-github btn-full">
-                <i class="fa-brands fa-github"></i> GitHub Source Code
-            </a>
-        </div>
-    </div>
-
-    <!-- ==========================================================================
-         HERO SECTION — BALANCED TWO-COLUMN CINEMATIC COMPOSITION
-         ========================================================================== -->
-    <section class="hero-section" id="about">
-        <div class="hero-container">
-            <!-- Left Side: Brand, Headline, Copy, CTAs, Verified Stats -->
-            <div class="hero-content">
-                <div class="version-badge">
-                    <span class="badge-pulse"></span>
-                    <i class="fa-solid fa-bolt-lightning text-cyan"></i>
-                    <span>Vibentra v1.4.3 stable release</span>
-                </div>
-
-                <h1 class="hero-title">
-                    Where Vibes Connect. <br>
-                    <span class="text-gradient">Liquid Sound Sanctuary.</span>
-                </h1>
-
-                <p class="hero-subtitle">
-                    Vibentra is a next-generation high-fidelity music streaming ecosystem. Engineered with
-                    <strong>100% Real Live Tracks</strong>, <strong>10-Band Graphic Equalizer</strong>,
-                    <strong>Native Android Home Widgets</strong>, <strong>AI Multilingual Synced Lyrics</strong>, and
-                    zero-stutter native background playback.
-                </p>
-
-                <div class="hero-buttons">
-                    <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-hero-primary glow-btn">
-                        <i class="fa-solid fa-rocket"></i>
-                        <span>Launch Live Web App</span>
-                    </a>
-
-                    <a href="vibentra.apk" download="vibentra.apk" class="btn btn-hero-apk" id="heroApkBtn">
-                        <div class="btn-hero-apk-content">
-                            <i class="fa-brands fa-android"></i>
-                            <span id="heroApkText">Download APK (60 MB)</span>
-                            <span class="auto-timer-badge" id="autoTimerBadge">
-                                <i class="fa-solid fa-clock-rotate-left"></i> Auto in <b id="countdownSec">10</b>s
-                            </span>
-                        </div>
-                        <div class="auto-download-fill" id="autoDownloadFill"></div>
-                    </a>
-
-                    <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"
-                        class="btn btn-hero-github">
-                        <i class="fa-brands fa-github"></i>
-                        <span>Source Code</span>
-                    </a>
-                </div>
-
-                <div class="hero-stats">
-                    <div class="stat-item">
-                        <span class="stat-number count-up" data-target="1.42" data-prefix="v"
-                            data-decimals="2">v1.42</span>
-                        <span class="stat-label">Stable Release</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number count-up" data-target="60.5" data-suffix=" MB" data-decimals="1">60.5
-                            MB</span>
-                        <span class="stat-label">Android APK</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number count-up" data-target="320" data-suffix="kbps"
-                            data-decimals="0">320kbps</span>
-                        <span class="stat-label">Lossless HQ Audio</span>
-                    </div>
-                    <div class="stat-divider"></div>
-                    <div class="stat-item">
-                        <span class="stat-number"><span class="badge-live-pulse"></span>Real Tracks</span>
-                        <span class="stat-label">Live CDN Resolvers</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Right Side: Cinematic Vinyl Record + Floating Interactive Player Mockup -->
-            <div class="hero-visual">
-                <!-- Large Rotating Vinyl Record Peeking Out Behind the Card -->
-                <div class="hero-vinyl-backdrop">
-                    <div class="vinyl-grooves-layer"></div>
-                    <div class="vinyl-sheen-layer"></div>
-                    <div class="vinyl-center-label">
-                        <img src="./images/vibentra-logo.png" alt="Vibentra Vinyl Label">
-                        <span>33⅓ RPM • STEREO</span>
-                    </div>
-                    <div class="vinyl-spindle-hole"></div>
-                </div>
-
-                <!-- Floating Glass Player Preview Card -->
-                <div class="mockup-card glass-panel tilt-card">
-                    <div class="mockup-header">
-                        <div class="window-dots">
-                            <span class="dot dot-red"></span>
-                            <span class="dot dot-yellow"></span>
-                            <span class="dot dot-green"></span>
-                        </div>
-                        <div class="mockup-url">
-                            <i class="fa-solid fa-lock"></i> vibentra.vercel.app
-                        </div>
-                        <div class="mockup-live-indicator">
-                            <span class="pulse-dot"></span> LIVE 320KBPS
-                        </div>
-                    </div>
-
-                    <!-- Player View Tabs -->
-                    <div class="player-tab-bar">
-                        <button class="player-tab active" id="tabPlayerBtn"><i class="fa-solid fa-music"></i> Live
-                            Stream</button>
-                        <button class="player-tab" id="tabDspBtn"><i class="fa-solid fa-sliders"></i> 10-Band DSP
-                            Studio</button>
-                    </div>
-
-                    <div class="mockup-body">
-                        <!-- Mode 1: Now Playing Live Stream -->
-                        <div class="player-mockup-inner active-view" id="playerStreamView">
-                            <div class="mockup-album-art playing" id="mockupAlbumArt">
-                                <div class="subwoofer-ring ring-1"></div>
-                                <div class="subwoofer-ring ring-2"></div>
-                                <div class="subwoofer-ring ring-3"></div>
-                                <img src="./images/vibentra-logo.png" alt="Vibentra Playing Track" id="mockupCoverImg">
-                                <div class="playing-equalizer active" id="mockupEqualizer">
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                    <span class="eq-bar"></span>
-                                </div>
-                            </div>
-
-                            <div class="mockup-info">
-                                <div class="mockup-track-meta" id="mockupTrackMeta">
-                                    <h3 id="mockTrackTitle">Bloody Sweet (From "Leo")</h3>
-                                    <p id="mockTrackArtist">Anirudh Ravichander • 100% Real Live Track</p>
-                                </div>
-
-                                <!-- Seekable Progress Bar -->
-                                <div class="mockup-progress-wrap">
-                                    <div class="mockup-progress-bar" id="mockupProgressBar">
-                                        <div class="mockup-progress-fill" id="mockupProgressFill" style="width: 52%;">
-                                        </div>
-                                        <span class="mockup-progress-handle"></span>
-                                    </div>
-                                    <div class="mockup-time-row">
-                                        <span id="mockupCurrentTime">1:42</span>
-                                        <span id="mockupTotalTime">3:18</span>
-                                    </div>
-                                </div>
-
-                                <!-- Interactive Controls -->
-                                <div class="mockup-controls">
-                                    <button class="mock-btn" id="mockShuffleBtn" title="Shuffle"><i
-                                            class="fa-solid fa-shuffle"></i></button>
-                                    <button class="mock-btn" id="mockPrevBtn" title="Previous"><i
-                                            class="fa-solid fa-backward-step"></i></button>
-                                    <button class="mock-btn play-main glow-btn" id="mockPlayBtn" title="Play/Pause">
-                                        <i class="fa-solid fa-pause" id="mockPlayIcon"></i>
-                                    </button>
-                                    <button class="mock-btn" id="mockNextBtn" title="Next"><i
-                                            class="fa-solid fa-forward-step"></i></button>
-                                    <button class="mock-btn" id="mockRepeatBtn" title="Repeat"><i
-                                            class="fa-solid fa-repeat"></i></button>
-                                    <button class="mock-btn sound-synth-btn active" id="mockSoundToggle"
-                                        title="Toggle Interactive Web Audio Chimes">
-                                        <i class="fa-solid fa-volume-high" id="mockSoundIcon"></i>
-                                    </button>
-                                </div>
-
-                                <div class="mockup-badges">
-                                    <span class="mock-badge"><i class="fa-solid fa-satellite-dish"></i> Live
-                                        Resolvers</span>
-                                    <span class="mock-badge"><i class="fa-solid fa-shield-halved"></i> Cloud Sync
-                                        Guard</span>
-                                    <span class="mock-badge"><i class="fa-solid fa-sliders"></i> 10-Band DSP</span>
-                                    <span class="mock-badge"><i class="fa-solid fa-moon"></i> Sleep Fade</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Mode 2: Interactive DSP Equalizer Studio -->
-                        <div class="dsp-mockup-inner" id="playerDspView" style="display: none;">
-                            <div class="dsp-header-row">
-                                <div class="dsp-title-wrap">
-                                    <span class="dsp-badge"><i class="fa-solid fa-sliders text-cyan"></i> DSP STUDIO
-                                        v1.4.3</span>
-                                    <h4>Graphic Equalizer & Acoustic Shaping</h4>
-                                </div>
-                                <span class="dsp-status"><span class="badge-live-pulse"></span>ACTIVE</span>
-                            </div>
-
-                            <div class="dsp-sliders-grid">
-                                <div class="dsp-slider-col">
-                                    <span class="dsp-val" id="dspBassVal">+12 dB</span>
-                                    <div class="slider-track-wrap">
-                                        <input type="range" class="dsp-vertical-range" id="sliderBass" min="0" max="15"
-                                            value="12" aria-label="Sub-Bass Gain">
-                                    </div>
-                                    <span class="dsp-band-lbl">Sub-Bass<br><small>60 Hz</small></span>
-                                </div>
-                                <div class="dsp-slider-col">
-                                    <span class="dsp-val" id="dspMidVal">+4 dB</span>
-                                    <div class="slider-track-wrap">
-                                        <input type="range" class="dsp-vertical-range" id="sliderMid" min="-6" max="12"
-                                            value="4" aria-label="Vocal Mid Gain">
-                                    </div>
-                                    <span class="dsp-band-lbl">Vocal Mid<br><small>1.2 kHz</small></span>
-                                </div>
-                                <div class="dsp-slider-col">
-                                    <span class="dsp-val" id="dspTrebleVal">+8 dB</span>
-                                    <div class="slider-track-wrap">
-                                        <input type="range" class="dsp-vertical-range" id="sliderTreble" min="-6"
-                                            max="12" value="8" aria-label="Treble Air Gain">
-                                    </div>
-                                    <span class="dsp-band-lbl">Treble Air<br><small>8.0 kHz</small></span>
-                                </div>
-                                <div class="dsp-slider-col">
-                                    <span class="dsp-val" id="dspSpatialVal">85%</span>
-                                    <div class="slider-track-wrap">
-                                        <input type="range" class="dsp-vertical-range" id="sliderSpatial" min="0"
-                                            max="100" value="85" aria-label="3D Spatial Surround">
-                                    </div>
-                                    <span class="dsp-band-lbl">3D Spatial<br><small>Surround</small></span>
-                                </div>
-                            </div>
-
-                            <div class="dsp-presets-row">
-                                <button class="dsp-preset-pill active" data-preset="bass">Bass Punch</button>
-                                <button class="dsp-preset-pill" data-preset="vocal">Vocal Clarity</button>
-                                <button class="dsp-preset-pill" data-preset="audiophile">Lossless Flat</button>
-                                <button class="dsp-preset-pill" data-preset="vinyl">Vinyl Warmth</button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         EXPERIENCE MARQUEE TICKER STRIP
-         ========================================================================== -->
-    <section class="marquee-ticker-section">
-        <div class="marquee-strip">
-            <div class="marquee-content">
-                <span class="ticker-item"><i class="fa-solid fa-compact-disc"></i> 100% Real live tracks</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-sliders"></i> 10-Band graphic equalizer</span>
-                <span class="ticker-item"><i class="fa-solid fa-microchip"></i> Bit-perfect USB-DAC passthrough
-                    (#545)</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-shield-halved"></i> ZERO AD
-                    INTERRUPTIONS</span>
-                <span class="ticker-item"><i class="fa-solid fa-mobile-screen"></i> Native Android home widgets</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-language"></i> AI MULTILINGUAL SYNCHRONIZED
-                    LYRICS</span>
-                <span class="ticker-item"><i class="fa-solid fa-tower-broadcast"></i> 320kbps Lossless resolvers</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-moon"></i> Smart sleep fade-out</span>
-                <span class="ticker-item"><i class="fa-solid fa-battery-half"></i> OLED True-black mode</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-cloud"></i> Firebase cloud sync guard</span>
-            </div>
-            <!-- Duplicated for seamless continuous scroll loop -->
-            <div class="marquee-content" aria-hidden="true">
-                <span class="ticker-item"><i class="fa-solid fa-compact-disc"></i> 100% Real live tracks</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-sliders"></i> 10-Band graphic equalizer</span>
-                <span class="ticker-item"><i class="fa-solid fa-microchip"></i> Bit-perfect USB-DAC passthrough
-                    (#545)</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-shield-halved"></i> ZERO AD
-                    INTERRUPTIONS</span>
-                <span class="ticker-item"><i class="fa-solid fa-mobile-screen"></i> Native Android home widgets</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-language"></i> AI MULTILINGUAL SYNCHRONIZED
-                    LYRICS</span>
-                <span class="ticker-item"><i class="fa-solid fa-tower-broadcast"></i> 320kbps Lossless resolvers</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-moon"></i> Smart sleep fade-out</span>
-                <span class="ticker-item"><i class="fa-solid fa-battery-half"></i> OLED True-black mode</span>
-                <span class="ticker-item highlight"><i class="fa-solid fa-cloud"></i> Firebase cloud sync guard</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         PREMIUM MUSIC PRODUCT SHOWCASE (INTERACTIVE TABS)
-         ========================================================================== -->
-    <section class="product-showcase-section" id="showcase">
-        <div class="section-container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fa-solid fa-layer-group"></i> Product experience showcase</span>
-                <h2>Handcrafted For Sonic Immersion</h2>
-                <p>Explore the handcrafted interface architecture of Vibentra across synchronized lyrics, studio DSP
-                    tuning, and Android home widgets.</p>
-            </div>
-
-            <!-- Showcase Tab Navigation -->
-            <div class="showcase-tab-nav">
-                <button class="showcase-tab-btn active" data-showcase="lyrics">
-                    <i class="fa-solid fa-language"></i>
-                    <span>Now Playing & Synced Lyrics</span>
-                </button>
-                <button class="showcase-tab-btn" data-showcase="dsp">
-                    <i class="fa-solid fa-sliders"></i>
-                    <span>10-Band DSP Studio</span>
-                </button>
-                <button class="showcase-tab-btn" data-showcase="widgets">
-                    <i class="fa-solid fa-mobile-screen-button"></i>
-                    <span>Android Home Widgets</span>
-                </button>
-                <button class="showcase-tab-btn" data-showcase="discovery">
-                    <i class="fa-solid fa-satellite-dish"></i>
-                    <span>Real Live Discovery & Addons</span>
-                </button>
-            </div>
-
-            <div class="showcase-panels-container">
-                <!-- Panel 1: Now Playing & Synced Lyrics -->
-                <div class="showcase-panel active" id="showcasePanelLyrics">
-                    <div class="lyrics-showcase-grid glass-panel">
-                        <div class="showcase-cover-card tilt-card">
-                            <div class="showcase-cover-img">
-                                <img src="./images/vibentra-logo.png" alt="Playing Album Cover">
-                            </div>
-                            <h3 class="showcase-track-title">Bloody Sweet (From "Leo")</h3>
-                            <p class="showcase-track-artist">Anirudh Ravichander • 320kbps Master HQ</p>
-                            <div class="mockup-badges" style="margin-top: 16px;">
-                                <span class="mock-badge"><i class="fa-solid fa-check"></i> 100% Real Track</span>
-                                <span class="mock-badge"><i class="fa-solid fa-bolt text-cyan"></i> AI Synced</span>
-                            </div>
-                        </div>
-
-                        <div class="lyrics-container-card">
-                            <div class="lyrics-header">
-                                <div>
-                                    <h4 style="color: var(--text-main); font-size: 1.1rem;">Synchronized AI Lyrics</h4>
-                                    <p style="font-size: 0.82rem; color: var(--accent-cyan);">Real-time translation &
-                                        Romanization</p>
-                                </div>
-                                <div class="lyrics-lang-selector">
-                                    <button class="lang-chip active">English</button>
-                                    <button class="lang-chip active">Tamil தமிழ்</button>
-                                    <button class="lang-chip">Hindi हिंदी</button>
-                                    <button class="lang-chip">Español</button>
-                                    <button class="lang-chip">Français</button>
-                                    <button class="lang-chip">日本語</button>
-                                </div>
-                            </div>
-
-                            <div class="lyrics-scroller">
-                                <div class="lyric-line">
-                                    I am waiting for you on the border line...
-                                    <span class="lyric-translation">நான் எல்லைக் கோட்டில் உனக்காக
-                                        காத்திருக்கிறேன்...</span>
-                                </div>
-                                <div class="lyric-line active">
-                                    Bloody sweet, this game has only just begun!
-                                    <span class="lyric-translation">ரத்த சுவை கொண்ட இந்த ஆட்டம் இப்போது தான்
-                                        துவங்கியுள்ளது!</span>
-                                </div>
-                                <div class="lyric-line">
-                                    Never turn back when the fire starts to roar...
-                                    <span class="lyric-translation">நெருப்பு கர்ஜிக்கும் போது பின்வாங்காதே...</span>
-                                </div>
-                                <div class="lyric-line">
-                                    Every beat resounds in 320kbps pure harmony.
-                                    <span class="lyric-translation">ஒவ்வொரு துடிப்பும் தூய ஒலியில்
-                                        எதிரொலிக்கிறது.</span>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 2: 10-Band DSP Studio Showcase -->
-                <div class="showcase-panel" id="showcasePanelDsp">
-                    <div class="dsp-showcase-rack glass-panel">
-                        <div class="dsp-rack-header">
-                            <div>
-                                <span class="section-tag tag-cyan"><i class="fa-solid fa-sliders"></i> BIT-PERFECT DSP
-                                    CORE</span>
-                                <h3 style="font-size: 1.5rem; margin-top: 6px;">Studio Graphic Equalizer & Acoustic
-                                    Shaping</h3>
-                                <p style="font-size: 0.95rem; color: var(--text-secondary);">Direct hardware-accelerated
-                                    audio processing with sub-bass booster and surround virtualizer.</p>
-                            </div>
-                            <div class="dsp-presets-row">
-                                <button class="dsp-preset-pill active">Bass Punch (+15dB)</button>
-                                <button class="dsp-preset-pill">Vocal Clarity</button>
-                                <button class="dsp-preset-pill">Lossless Flat</button>
-                                <button class="dsp-preset-pill">Vinyl Warmth</button>
-                            </div>
-                        </div>
-
-                        <!-- Equalizer Frequency Curve Visualizer -->
-                        <div class="dsp-curve-visualizer">
-                            <svg class="dsp-curve-svg" viewBox="0 0 800 120" preserveAspectRatio="none">
-                                <defs>
-                                    <linearGradient id="eqCurveGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-                                        <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.8" />
-                                        <stop offset="50%" stop-color="#22D3EE" stop-opacity="0.9" />
-                                        <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.8" />
-                                    </linearGradient>
-                                    <linearGradient id="eqFillGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                                        <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.25" />
-                                        <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0.0" />
-                                    </linearGradient>
-                                </defs>
-                                <path d="M 0 90 Q 100 20 200 45 T 400 30 T 600 65 T 800 50 L 800 120 L 0 120 Z"
-                                    fill="url(#eqFillGradient)"></path>
-                                <path d="M 0 90 Q 100 20 200 45 T 400 30 T 600 65 T 800 50" fill="none"
-                                    stroke="url(#eqCurveGradient)" stroke-width="3"></path>
-                            </svg>
-                        </div>
-
-                        <!-- 8-Band Frequency Control Rack -->
-                        <div class="dsp-rack-sliders">
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+15 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="15"
-                                        aria-label="31 Hz">
-                                </div>
-                                <span class="dsp-band-lbl">Sub-Bass<br><small>31 Hz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+12 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="12"
-                                        aria-label="62 Hz">
-                                </div>
-                                <span class="dsp-band-lbl">Bass<br><small>62 Hz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+8 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="8"
-                                        aria-label="125 Hz">
-                                </div>
-                                <span class="dsp-band-lbl">Warmth<br><small>125 Hz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+3 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="3"
-                                        aria-label="500 Hz">
-                                </div>
-                                <span class="dsp-band-lbl">Body<br><small>500 Hz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+5 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="5"
-                                        aria-label="1 kHz">
-                                </div>
-                                <span class="dsp-band-lbl">Vocal Mid<br><small>1.0 kHz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+6 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="6"
-                                        aria-label="2 kHz">
-                                </div>
-                                <span class="dsp-band-lbl">Clarity<br><small>2.0 kHz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+9 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="9"
-                                        aria-label="8 kHz">
-                                </div>
-                                <span class="dsp-band-lbl">Presence<br><small>8.0 kHz</small></span>
-                            </div>
-                            <div class="dsp-slider-col">
-                                <span class="dsp-val">+10 dB</span>
-                                <div class="slider-track-wrap">
-                                    <input type="range" class="dsp-vertical-range" min="-12" max="15" value="10"
-                                        aria-label="16 kHz">
-                                </div>
-                                <span class="dsp-band-lbl">Air & Shine<br><small>16 kHz</small></span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 3: Android Home Widgets Studio -->
-                <div class="showcase-panel" id="showcasePanelWidgets">
-                    <div class="widgets-showcase-grid">
-                        <div class="widget-presentation-card">
-                            <span class="widget-card-tag"><i class="fa-solid fa-compact-disc"></i> WIDGET 1: TURNTABLE
-                                VINYL WIDGET</span>
-                            <h3 style="color: var(--text-main); font-size: 1.3rem;">Interactive Analog Disc Widget</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.95rem;">Experience continuous 33⅓ RPM
-                                vinyl rotation with responsive touch-play controls directly from your Android home
-                                screen.</p>
-
-                            <div class="widget-mock-content">
-                                <div class="widget-mini-disc spinning"></div>
-                                <div class="widget-mini-meta">
-                                    <strong>Bloody Sweet (Leo)</strong>
-                                    <span>33⅓ RPM Analog Spin • Live</span>
-                                    <div class="widget-mini-btns">
-                                        <button class="widget-mini-btn" title="Previous"><i
-                                                class="fa-solid fa-backward-step"></i></button>
-                                        <button class="widget-mini-btn" title="Pause"><i
-                                                class="fa-solid fa-pause"></i></button>
-                                        <button class="widget-mini-btn" title="Next"><i
-                                                class="fa-solid fa-forward-step"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="feature-metric-row">
-                                <span class="feature-metric-tag"><i class="fa-solid fa-bolt text-cyan"></i> Zero-Open
-                                    Control</span>
-                                <span class="feature-metric-tag"><i class="fa-solid fa-battery-full text-emerald"></i>
-                                    Battery Optimized</span>
-                            </div>
-                        </div>
-
-                        <div class="widget-presentation-card">
-                            <span class="widget-card-tag"><i class="fa-solid fa-music"></i> WIDGET 2: HERO PLAYER
-                                WIDGET</span>
-                            <h3 style="color: var(--text-main); font-size: 1.3rem;">Hero Audio Dashboard Widget</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.95rem;">High-contrast track title,
-                                lossless bitrate tag, real-time progress scrub, and one-tap heart favorite button
-                                without entering the app.</p>
-
-                            <div class="widget-mock-content">
-                                <img src="./images/vibentra-logo.png" alt="Hero Widget Artwork"
-                                    style="width: 64px; height: 64px; border-radius: 12px; border: 1px solid var(--border-subtle);">
-                                <div class="widget-mini-meta">
-                                    <strong>Fear Song (Devara)</strong>
-                                    <span>Anirudh Ravichander • 320kbps</span>
-                                    <div class="widget-mini-btns">
-                                        <button class="widget-mini-btn" title="Heart Favorite"><i
-                                                class="fa-solid fa-heart text-pink"></i></button>
-                                        <button class="widget-mini-btn" title="Play"><i
-                                                class="fa-solid fa-play"></i></button>
-                                        <button class="widget-mini-btn" title="Forward"><i
-                                                class="fa-solid fa-forward-step"></i></button>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="feature-metric-row">
-                                <span class="feature-metric-tag"><i class="fa-solid fa-check text-cyan"></i> Native
-                                    MediaSession</span>
-                                <span class="feature-metric-tag"><i class="fa-solid fa-lock text-purple"></i> Lock
-                                    Screen Active</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Panel 4: Real Live CDN Resolver Streams -->
-                <div class="showcase-panel" id="showcasePanelDiscovery">
-                    <div class="discovery-showcase-grid glass-panel">
-                        <div style="text-align: center; max-width: 700px; margin: 0 auto;">
-                            <span class="section-tag tag-cyan"><i class="fa-solid fa-tower-broadcast"></i> ZERO
-                                DUPLICATES GUARANTEE</span>
-                            <h3 style="font-size: 1.6rem; margin-top: 8px;">100% Real Live Tracks CDN Resolvers</h3>
-                            <p style="color: var(--text-secondary); font-size: 0.98rem; margin-top: 6px;">
-                                In Vibentra v1.4.3, every single album and playlist connects directly to authentic
-                                provider endpoints. Albums like <em>Leo</em>, <em>Devara</em>, and <em>Tamil Top 50</em>
-                                load complete authentic song sets with zero placeholder duplicates.
-                            </p>
-                        </div>
-
-                        <div class="stream-resolver-list">
-                            <div class="resolver-card">
-                                <div class="resolver-header">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                                        <i class="fa-solid fa-compact-disc text-cyan" style="font-size: 1.3rem;"></i>
-                                        <strong style="color: var(--text-main);">Bloody Sweet (Leo)</strong>
-                                    </div>
-                                    <span class="resolver-badge">18ms RESOLVER</span>
-                                </div>
-                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Direct stream from
-                                    high-speed audio CDN. 320kbps bit-perfect lossless transfer.</p>
-                            </div>
-
-                            <div class="resolver-card">
-                                <div class="resolver-header">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                                        <i class="fa-solid fa-circle-play text-purple" style="font-size: 1.3rem;"></i>
-                                        <strong style="color: var(--text-main);">Fear Song (Devara)</strong>
-                                    </div>
-                                    <span class="resolver-badge">AUTHENTIC</span>
-                                </div>
-                                <p style="font-size: 0.85rem; color: var(--text-secondary);">Verified full soundtrack
-                                    stream. Zero duplicate filler songs or placeholders.</p>
-                            </div>
-
-                            <div class="resolver-card">
-                                <div class="resolver-header">
-                                    <div style="display: flex; align-items: center; gap: 10px;">
-                                        <i class="fa-brands fa-spotify text-emerald" style="font-size: 1.3rem;"></i>
-                                        <strong style="color: var(--text-main);">Daily Taste Mix</strong>
-                                    </div>
-                                    <span class="resolver-badge">LOCAL TASTE #542</span>
-                                </div>
-                                <p style="font-size: 0.85rem; color: var(--text-secondary);">On-device taste engine
-                                    refreshing playlists every 24 hours based on play counts & recency.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FEATURE SECTION REDESIGN (CATEGORIZED DISCOVER / EXPERIENCE / ENHANCE / CONTROL)
-         ========================================================================== -->
-    <section class="features-section" id="features">
-        <div class="section-container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fa-solid fa-microchip"></i> Comprehensive innovation suite</span>
-                <h2>Architected for Audiophiles & Daily Vibers</h2>
-                <p>All verified capabilities organized into four distinct engineering categories: Discover, Experience,
-                    Enhance, and Control.</p>
-            </div>
-
-            <!-- Category Filter Pills -->
-            <div class="category-filter-bar">
-                <button class="category-filter-btn active" data-filter="all">All Features (15)</button>
-                <button class="category-filter-btn" data-filter="discover">Category A — Discover</button>
-                <button class="category-filter-btn" data-filter="experience">Category B — Experience</button>
-                <button class="category-filter-btn" data-filter="enhance">Category C — Enhance</button>
-                <button class="category-filter-btn" data-filter="control">Category D — Control</button>
-            </div>
-
-            <div class="features-grid">
-                <!-- 1. Real Live Tracks Engine (Discover - Wide) -->
-                <div class="feature-card col-wide tilt-card" data-category="discover">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-tower-broadcast"></i>
-                        </div>
-                        <span class="feature-category-pill">Discover • v1.4.3 core</span>
-                    </div>
-                    <h3>100% Real Live Tracks Engine</h3>
-                    <p>Authentic, dedicated tracklists for YouTube Music albums, Spotify recommendation feeds, and
-                        third-party extension audio streams. Albums like <em>Leo</em>, <em>Devara</em>, and <em>Tamil
-                            Top 50</em> load their genuine complete song sets with zero placeholder duplicates.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-bolt text-cyan"></i> 18ms CDN
-                            Resolver</span>
-                        <span class="feature-metric-tag"><i class="fa-solid fa-compact-disc text-purple"></i> 320kbps
-                            Master</span>
-                        <span class="feature-metric-tag"><i class="fa-solid fa-circle-check text-emerald"></i> Zero
-                            Placeholders</span>
-                    </div>
-                </div>
-
-                <!-- 2. Extensible Addon Sources (Discover) -->
-                <div class="feature-card tilt-card" data-category="discover">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-plug"></i>
-                        </div>
-                        <span class="feature-category-pill">Discover • Addons</span>
-                    </div>
-                    <h3>Extensible Content Extensions (Addons)</h3>
-                    <p>Plug in custom third-party extension server URLs to pull in independent audio catalogs straight
-                        into native Search and playback, protected by strict HTTPS scheme validation.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-shield-halved text-cyan"></i> HTTPS
-                            Validation</span>
-                    </div>
-                </div>
-
-                <!-- 3. Local Taste Engine & Recommendations (Discover) -->
-                <div class="feature-card tilt-card" data-category="discover">
-                    <div class="feature-header">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-brain"></i>
-                        </div>
-                        <span class="feature-category-pill">Discover • AI hub</span>
-                    </div>
-                    <h3>Local Taste Engine & Daily Mix (#542)</h3>
-                    <p>Generates tailored playlists on-device by evaluating play counts, skip rates, likes, and time of
-                        day. Refreshes the "My Taste Mix" every 24 hours with a permanent "Never Recommend Again"
-                        blacklist.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-clock-rotate-left text-purple"></i>
-                            24-Hour Cycle</span>
-                    </div>
-                </div>
-
-                <!-- 4. Bit-Perfect USB-DAC Passthrough (Experience) -->
-                <div class="feature-card tilt-card" data-category="experience">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                        <span class="feature-category-pill">Experience • Bit-perfect</span>
-                    </div>
-                    <h3>Bit-Perfect USB-DAC Output (#545)</h3>
-                    <p>Direct low-level C++ audio passthrough to external audiophile USB DACs. Supports UAC1 and UAC2
-                        devices with automatic hardware sample-rate switching and lossless master volume control.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-sliders text-cyan"></i> UAC1 / UAC2
-                            Native</span>
-                    </div>
-                </div>
-
-                <!-- 5. AI Multilingual Synced Lyrics (Experience) -->
-                <div class="feature-card tilt-card" data-category="experience">
-                    <div class="feature-header">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-language"></i>
-                        </div>
-                        <span class="feature-category-pill">Experience • Lyrics</span>
-                    </div>
-                    <h3>AI Multilingual Synced Lyrics</h3>
-                    <p>Live synchronized lyrics with real-time AI translation across 7 languages (English, Tamil, Hindi,
-                        Spanish, French, Japanese). Features an Ambient Mode with centered 60% readability block.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-globe text-purple"></i> 7 Languages
-                            Synced</span>
-                    </div>
-                </div>
-
-                <!-- 6. Vinyl Turntable Studio (Experience - Wide) -->
-                <div class="feature-card col-wide tilt-card" data-category="experience">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-compact-disc"></i>
-                        </div>
-                        <span class="feature-category-pill">Experience • Analog audio</span>
-                    </div>
-                    <h3>Vinyl Turntable Studio (33⅓ & 45 RPM)</h3>
-                    <p>Interactive rotating vinyl disc with fluid tonearm needle physics, realistic grooved light
-                        reflections, quartz lock pitch indicator (±0.0%), and strobe light. Bridges retro analog warmth
-                        with lossless 320kbps web streaming.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-rotate text-cyan"></i> Dual RPM
-                            Physics</span>
-                        <span class="feature-metric-tag"><i class="fa-solid fa-crosshairs text-purple"></i> Quartz Pitch
-                            Lock</span>
-                    </div>
-                </div>
-
-                <!-- 7. Zero-Stutter Native Background Playback (Experience) -->
-                <div class="feature-card tilt-card" data-category="experience">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-emerald">
-                            <i class="fa-solid fa-play"></i>
-                        </div>
-                        <span class="feature-category-pill">EXPERIENCE • AUDIO ENGINE</span>
-                    </div>
-                    <h3>Zero-Stutter Background Playback</h3>
-                    <p>Engineered with active WebAudio keep-alive threading, MediaSession API integration, and native
-                        Capacitor Android background audio services. Uninterrupted playback when locked or in pocket.
-                    </p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-lock text-emerald"></i> Lock-Screen
-                            Active</span>
-                    </div>
-                </div>
-
-                <!-- 8. 10-Band Graphic Equalizer (Enhance) -->
-                <div class="feature-card tilt-card" data-category="enhance">
-                    <div class="feature-header">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-sliders"></i>
-                        </div>
-                        <span class="feature-category-pill">ENHANCE • DSP STUDIO</span>
-                    </div>
-                    <h3>10-Band Graphic Equalizer</h3>
-                    <p>Studio-grade acoustic shaping from 31 Hz to 16 kHz. Includes a dedicated sub-bass drive booster
-                        (0 to +15 dB) that delivers punchy low-end response without digital clipping.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-bolt text-purple"></i> Bass Boost: +15
-                            dB</span>
-                    </div>
-                </div>
-
-                <!-- 9. 3D Spatial Virtualizer & Surround (Enhance) -->
-                <div class="feature-card tilt-card" data-category="enhance">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-headphones"></i>
-                        </div>
-                        <span class="feature-category-pill">ENHANCE • SPATIAL AUDIO</span>
-                    </div>
-                    <h3>3D Spatial Virtualizer</h3>
-                    <p>Transforms standard stereo tracks into an expansive, holographic 3D surround soundstage with
-                        adjustable spatial immersion percentage (0 to 100%).</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-arrows-to-circle text-cyan"></i>
-                            Holographic Soundstage</span>
-                    </div>
-                </div>
-
-                <!-- 10. Varispeed Pitch & Tempo Engine (Enhance) -->
-                <div class="feature-card tilt-card" data-category="enhance">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-amber">
-                            <i class="fa-solid fa-gauge-high"></i>
-                        </div>
-                        <span class="feature-category-pill">ENHANCE • TAPE VARISPEED</span>
-                    </div>
-                    <h3>Varispeed Pitch & Tempo Engine</h3>
-                    <p>Analog tape-style playback control that optionally links pitch to playback tempo from 0.5x to
-                        2.0x, or locks pitch for pure time-stretching accuracy.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-tape text-amber"></i> 0.5x–2.0x Pitch
-                            Link</span>
-                    </div>
-                </div>
-
-                <!-- 11. Equal-Power Crossfade & Prebuffering (Enhance) -->
-                <div class="feature-card tilt-card" data-category="enhance">
-                    <div class="feature-header">
-                        <div class="feature-icon">
-                            <i class="fa-solid fa-shuffle"></i>
-                        </div>
-                        <span class="feature-category-pill">ENHANCE • TRANSITIONS</span>
-                    </div>
-                    <h3>Equal-Power Crossfade Engine</h3>
-                    <p>Ultra-smooth track transitions using mathematical equal-power loudness curves paired with
-                        adaptive track prebuffering to eliminate silent gaps between songs.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-wave-square text-purple"></i> Gapless
-                            Prebuffer</span>
-                    </div>
-                </div>
-
-                <!-- 12. Android Home Widgets Studio (Control - Wide) -->
-                <div class="feature-card col-wide tilt-card" data-category="control">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-mobile-screen-button"></i>
-                        </div>
-                        <span class="feature-category-pill">CONTROL • NATIVE ANDROID</span>
-                    </div>
-                    <h3>Android Home Widgets Studio</h3>
-                    <p>Control music straight from your phone home screen without opening the app. Featuring the
-                        interactive Vinyl Turntable Widget with live 33⅓ RPM disc spinning, and the Hero Music Player
-                        Widget with instant favorite hearting.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-compact-disc text-cyan"></i> Turntable
-                            Widget</span>
-                        <span class="feature-metric-tag"><i class="fa-solid fa-music text-purple"></i> Hero Dashboard
-                            Widget</span>
-                    </div>
-                </div>
-
-                <!-- 13. Smart Call Focus & Auto-Resume (Control) -->
-                <div class="feature-card tilt-card" data-category="control">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-emerald">
-                            <i class="fa-solid fa-phone-volume"></i>
-                        </div>
-                        <span class="feature-category-pill">CONTROL • AUDIO FOCUS</span>
-                    </div>
-                    <h3>Smart Call Focus & Auto-Resume</h3>
-                    <p>Integrates with Android TelephonyManager. Zero sound bleed: automatically pauses music the moment
-                        an incoming phone call is detected, and smoothly resumes playback when you hang up.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-check-double text-emerald"></i> Zero
-                            Bleed</span>
-                    </div>
-                </div>
-
-                <!-- 14. Smart Sleep Timer (Control) -->
-                <div class="feature-card tilt-card" data-category="control">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-pink">
-                            <i class="fa-solid fa-moon"></i>
-                        </div>
-                        <span class="feature-category-pill">CONTROL • AUTOMATION</span>
-                    </div>
-                    <h3>Smart Sleep Timer</h3>
-                    <p>Automated sleep countdowns (15m to 90m), custom timer durations, stop-after-current-track
-                        triggers, and a gentle 30-second volume fade-out that protects hearing while falling asleep.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-volume-low text-pink"></i> 30s Volume
-                            Fade</span>
-                    </div>
-                </div>
-
-                <!-- 15. Permanent Deletion & Cloud Guard (Control) -->
-                <div class="feature-card tilt-card" data-category="control">
-                    <div class="feature-header">
-                        <div class="feature-icon icon-cyan">
-                            <i class="fa-solid fa-shield-halved"></i>
-                        </div>
-                        <span class="feature-category-pill">CONTROL • CLOUD SYNC</span>
-                    </div>
-                    <h3>Permanent Deletion & Cloud Guard</h3>
-                    <p>Deleted playlist IDs are permanently blacklisted on-device and purged in Firebase Cloud
-                        Firestore. Zero zombie playlists resurfacing on background cloud synchronizations.</p>
-                    <div class="feature-metric-row">
-                        <span class="feature-metric-tag"><i class="fa-solid fa-lock text-cyan"></i> Zero Zombie
-                            Playlists</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         INTERACTIVE LIVE TURNTABLE DEMO & AUDIO PHYSICS
-         ========================================================================== -->
-    <section class="demo-section" id="demo">
-        <div class="section-container">
-            <div class="demo-wrapper glass-panel">
-                <div class="demo-left">
-                    <span class="section-tag"><i class="fa-solid fa-compact-disc"></i> INTERACTIVE AUDIO DEMO</span>
-                    <h2>Feel the Vinyl Turntable Physics</h2>
-                    <p>Experience how Vibentra bridges retro analog vinyl aesthetics with cutting-edge web audio
-                        architecture.</p>
-
-                    <div class="demo-feature-list">
-                        <div class="demo-feature-item">
-                            <div class="demo-bullet"><i class="fa-solid fa-check"></i></div>
-                            <div>
-                                <h4>Interactive Tonearm Stylus</h4>
-                                <p>Tonearm glides smoothly onto the vinyl record when playing, and returns to rest when
-                                    paused.</p>
-                            </div>
-                        </div>
-                        <div class="demo-feature-item">
-                            <div class="demo-bullet"><i class="fa-solid fa-check"></i></div>
-                            <div>
-                                <h4>33⅓ & 45 RPM Dual Physics</h4>
-                                <p>Hardware-accelerated CSS3 keyframe spinning with ambient specular light reflection
-                                    and strobe synchronization.</p>
-                            </div>
-                        </div>
-                        <div class="demo-feature-item">
-                            <div class="demo-bullet"><i class="fa-solid fa-check"></i></div>
-                            <div>
-                                <h4>Lossless Stream Resolution</h4>
-                                <p>Integrated with YouTube Music, Spotify recommendation carousels, and third-party
-                                    extension stream resolvers delivering authentic 320kbps sound.</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="demo-cta-row">
-                        <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary glow-btn">
-                            <i class="fa-solid fa-play"></i> Experience Full App
-                        </a>
-                        <button class="btn btn-outline" id="demoTurntableToggleBtn">
-                            <i class="fa-solid fa-pause"></i> Pause Turntable
-                        </button>
-                    </div>
-                </div>
-
-                <div class="demo-right">
-                    <div class="turntable-deck tilt-card" id="demoTurntableDeck">
-                        <!-- Strobe Light & RPM Controls -->
-                        <div class="deck-top-bar">
-                            <div class="deck-brand-badge">
-                                <span class="strobe-lamp" id="turntableStrobe"></span>
-                                <span class="strobe-label">STROBE 33⅓</span>
-                            </div>
-                            <div class="rpm-selector">
-                                <button class="rpm-btn active" id="rpm33Btn" title="33⅓ RPM Standard Mode">33
-                                    RPM</button>
-                                <button class="rpm-btn" id="rpm45Btn" title="45 RPM Club Mode">45 RPM</button>
-                            </div>
-                        </div>
-
-                        <div class="turntable-platter" id="demoPlatter">
-                            <div class="vinyl-disc spinning" id="demoVinylDisc">
-                                <div class="vinyl-sheen"></div>
-                                <div class="vinyl-groove g-1"></div>
-                                <div class="vinyl-groove g-2"></div>
-                                <div class="vinyl-groove g-3"></div>
-                                <div class="vinyl-groove g-4"></div>
-                                <div class="vinyl-label">
-                                    <img src="./images/vibentra-logo.png" alt="Vinyl Label">
-                                </div>
-                            </div>
-                        </div>
-                        <div class="turntable-tonearm active" id="demoTonearm">
-                            <div class="arm-base"></div>
-                            <div class="arm-rod"></div>
-                            <div class="arm-head">
-                                <span class="stylus-glow"></span>
-                            </div>
-                        </div>
-
-                        <!-- Turntable Pitch Indicator Bar -->
-                        <div class="turntable-pitch-indicator">
-                            <span class="pitch-label">PITCH QUARTZ LOCK</span>
-                            <span class="pitch-val" id="pitchValueDisplay">±0.0%</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         ARCHITECTURE & TECH STACK SECTION
-         ========================================================================== -->
-    <section class="architecture-section" id="architecture">
-        <div class="section-container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fa-solid fa-layer-group"></i> ENGINEERING ARCHITECTURE</span>
-                <h2>Robust Multi-Tier Technology Stack</h2>
-                <p>Designed for high performance, zero audio latency, and seamless multi-platform execution.</p>
-            </div>
-
-            <div class="tech-grid">
-                <div class="tech-card glass-card">
-                    <div class="tech-icon-circle color-kotlin">
-                        <i class="fa-brands fa-android"></i>
-                    </div>
-                    <h4>Kotlin Core Architecture</h4>
-                    <p class="tech-sub">Kotlin • Jetpack Compose • MediaService</p>
-                    <p class="tech-desc">Modularized :domain, :metadata, :dsp-core, and :audio-dsp architecture (#550).
-                        Powers native foreground background streaming, Android Home Widgets Studio, and reactive state
-                        management.</p>
-                </div>
-
-                <div class="tech-card glass-card">
-                    <div class="tech-icon-circle color-js">
-                        <i class="fa-brands fa-js"></i>
-                    </div>
-                    <h4>JavaScript Web Core</h4>
-                    <p class="tech-sub">JavaScript (ES6+) • Web Audio API • Vanilla CSS</p>
-                    <p class="tech-desc">Ultra-responsive liquid glassmorphic web interface, real-time visualizer
-                        canvas, Web Audio DSP processing, responsive cross-device layouts, and zero heavy framework
-                        bloat.</p>
-                </div>
-
-                <div class="tech-card glass-card">
-                    <div class="tech-icon-circle color-cpp">
-                        <i class="fa-solid fa-microchip"></i>
-                    </div>
-                    <h4>C++ Native Audio Engine</h4>
-                    <p class="tech-sub">C++ • Bit-Perfect USB-DAC • 10-Band DSP</p>
-                    <p class="tech-desc">Direct low-level audio passthrough for external USB DACs (UAC1/UAC2 #545),
-                        automatic sample rate switching, studio graphic equalizer, Varispeed tape engine, and
-                        equal-power crossfade.</p>
-                </div>
-
-                <div class="tech-card glass-card">
-                    <div class="tech-icon-circle color-backend">
-                        <i class="fa-solid fa-server"></i>
-                    </div>
-                    <h4>Extensible Backend & AI Hub</h4>
-                    <p class="tech-sub">Ktor 3.6.0 • Node.js • YouTube Music & Spotify • Addons</p>
-                    <p class="tech-desc">Authentic YouTube Music stream extraction, Spotify recommendation carousels,
-                        custom third-party addon extension servers, AI translation providers (Opper/API Route), and
-                        Firebase Cloud Sync.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         CREATOR & DEVELOPER SPOTLIGHT SECTION
-         ========================================================================== -->
-    <section class="developer-section" id="developer">
-        <div class="section-container">
-            <div class="developer-card glass-panel tilt-card">
-                <div class="dev-left">
-                    <div class="dev-avatar-wrap">
-                        <img src="./images/srivatsan-creator.jpg" alt="SRIVATSAN R" class="dev-avatar">
-                        <span class="dev-badge"><i class="fa-solid fa-code"></i></span>
-                    </div>
-                    <div class="dev-socials">
-                        <a href="https://srivatsan-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer"
-                            class="social-btn" title="Creator Portfolio"><i class="fa-solid fa-globe"></i></a>
-                        <a href="https://github.com/srivatsan2007" target="_blank" rel="noopener noreferrer"
-                            class="social-btn" title="GitHub Profile"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                </div>
-
-                <div class="dev-right">
-                    <span class="section-tag"><i class="fa-solid fa-user-astronaut"></i> ARCHITECT & LEAD
-                        DEVELOPER</span>
-                    <h2 class="dev-name">SRIVATSAN R</h2>
-                    <p class="dev-role">Full-Stack Engineer & Audio Systems Architect</p>
-
-                    <p class="dev-bio">
-                        Passionate developer crafting cutting-edge web and mobile applications with high-fidelity UI/UX,
-                        liquid aesthetics, and robust real-time audio systems. Vibentra was engineered from the ground
-                        up
-                        in <strong>Kotlin, JavaScript, and C++</strong> to deliver Bit-Perfect audio streaming,
-                        zero-stutter native background playback,
-                        and a genuinely free, ad-free music sanctuary.
-                    </p>
-
-                    <div class="dev-tech-pills">
-                        <span class="dev-pill"><i class="fa-solid fa-code"></i> Kotlin</span>
-                        <span class="dev-pill"><i class="fa-brands fa-js"></i> JavaScript</span>
-                        <span class="dev-pill"><i class="fa-solid fa-microchip"></i> C++</span>
-                        <span class="dev-pill"><i class="fa-solid fa-server"></i> Ktor 3.6.0</span>
-                        <span class="dev-pill"><i class="fa-solid fa-sliders"></i> Bit-Perfect DSP</span>
-                    </div>
-
-                    <div class="dev-stats-row">
-                        <div class="dev-stat">
-                            <span class="num count-up" data-target="100" data-suffix="%">100%</span>
-                            <span class="lbl">Open Source</span>
-                        </div>
-                        <div class="dev-stat">
-                            <span class="num text-cyan">v1.4.3</span>
-                            <span class="lbl">Build Version</span>
-                        </div>
-                        <div class="dev-stat">
-                            <span class="num">India</span>
-                            <span class="lbl">Built with ❤️</span>
-                        </div>
-                    </div>
-
-                    <div class="dev-cta-row">
-                        <a href="https://srivatsan-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-primary glow-btn">
-                            <i class="fa-solid fa-user-astronaut"></i> View Creator Portfolio
-                        </a>
-                        <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-github">
-                            <i class="fa-brands fa-github"></i> Star on GitHub
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         ANDROID DOWNLOAD & INSTALLATION GUIDE SECTION
-         ========================================================================== -->
-    <section class="download-section" id="download">
-        <div class="section-container">
-            <div class="download-box glass-panel">
-                <div class="download-header">
-                    <div class="download-title-group">
-                        <span class="section-tag tag-cyan"><i class="fa-brands fa-android"></i> OFFICIAL ANDROID
-                            APK</span>
-                        <h2>Get Vibentra for Android</h2>
-                        <p>Experience bit-perfect playback, offline caching, and interactive home widgets with zero ads.
-                        </p>
-                    </div>
-                    <div style="display: flex; gap: 14px; flex-wrap: wrap;">
-                        <a href="vibentra.apk" download="vibentra.apk" class="btn btn-primary glow-btn">
-                            <i class="fa-brands fa-android"></i> Download APK (60 MB)
-                        </a>
-                        <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-github">
-                            <i class="fa-brands fa-github"></i> View Releases
-                        </a>
-                    </div>
-                </div>
-
-                <div class="install-steps-grid">
-                    <div class="install-step-card">
-                        <span class="step-num-badge">1</span>
-                        <h4>Download the APK</h4>
-                        <p>Click the download button to grab <code>vibentra.apk</code> (60.5 MB verified package).
-                            Compatible with Android 8.0 (Oreo) and newer.</p>
-                    </div>
-
-                    <div class="install-step-card">
-                        <span class="step-num-badge">2</span>
-                        <h4>Allow Unknown Sources</h4>
-                        <p>Open the downloaded APK. If prompted by your browser or Android system, toggle on <em>"Allow
-                                installation from this source"</em>.</p>
-                    </div>
-
-                    <div class="install-step-card">
-                        <span class="step-num-badge">3</span>
-                        <h4>Install & Enjoy Vibes</h4>
-                        <p>Tap <strong>Install</strong>. Once complete, launch Vibentra and add the Vinyl Turntable or
-                            Hero widget to your home screen!</p>
-                    </div>
-                </div>
-
-                <div class="download-meta-bar">
-                    <div class="meta-badges-group">
-                        <span class="meta-chip"><i class="fa-solid fa-code-branch"></i> Version:
-                            <strong>v1.4.3-stable</strong></span>
-                        <span class="meta-chip"><i class="fa-solid fa-weight-scale"></i> Size: <strong>60.5 MB (60
-                                MB)</strong></span>
-                        <span class="meta-chip"><i class="fa-brands fa-android"></i> Minimum: <strong>Android
-                                8.0+</strong></span>
-                        <span class="meta-chip"><i class="fa-solid fa-shield-halved"></i> License: <strong>100% Free &
-                                Open Source</strong></span>
-                    </div>
-                    <div style="font-size: 0.8rem; color: var(--text-muted); font-family: var(--font-mono);">
-                        Build 2026.10 • October 11, 2026
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FAQ & HELP HUB SECTION
-         ========================================================================== -->
-    <section class="faq-section" id="faq">
-        <div class="section-container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fa-solid fa-circle-question"></i> Frequently asked questions</span>
-                <h2>Everything You Need to Know About Vibentra</h2>
-                <p>Answers to common questions about features, background streaming, sound quality, and installation.
-                </p>
-            </div>
-
-            <div class="faq-grid">
-                <!-- FAQ 1 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-music text-cyan"></i> What is Vibentra and is it
-                            completely free?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p><strong>Yes, 100% free and ad-free!</strong> Vibentra is an open-source high-fidelity music
-                            streaming ecosystem. It lets you discover, search, and stream millions of tracks across
-                            YouTube Music, Spotify recommendation carousels, third-party addon extensions, and global
-                            charts with zero subscription fees and no annoying interruptions.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-tower-broadcast text-teal"></i> How does the 100%
-                            Real Live Tracks Engine work?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>In version 1.4.3, every single album and playlist connects directly to authentic provider
-                            endpoints (YouTube Music, Spotify, and custom addon extension resolvers). When you open an
-                            album or curated playlist, Vibentra fetches its authentic tracklist instead of duplicate
-                            sample songs.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-trash-can text-cyan"></i> What happens when I
-                            delete a playlist?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>When you delete a playlist, its ID is permanently recorded in a deletion blacklist and purged
-                            from Cloud Firestore. Even when Firebase sync runs or you restart the app, the deleted
-                            playlist will <strong>never reappear</strong>.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-mobile-screen text-cyan"></i> Does music keep
-                            playing when my phone screen is locked or OFF?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p><strong>Yes!</strong> Vibentra is engineered with active WebAudio keep-alive threading,
-                            MediaSession API integration, and native Capacitor Android background audio services. Your
-                            music continues streaming flawlessly even when your device screen is locked, in pocket, or
-                            when switching between other apps.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-sliders text-purple"></i> How do the 10-Band
-                            Equalizer & Sound DSP Studio work?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Under <strong>Settings ➡️ Sound & DSP Studio</strong>, you can access the 10-Band Graphic
-                            Equalizer, enhance sub-bass punch with the Bass Boost slider (0 to +15 dB), expand
-                            soundstage with the 3D Spatial Virtualizer, and adjust real-time playback speed (0.5x to
-                            2.0x) with master tempo pitch lock.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 6 -->
-                <div class="faq-card glass-card">
-                    <button class="faq-question">
-                        <span class="faq-title"><i class="fa-solid fa-download text-emerald"></i> How do I install the
-                            latest Android APK (60 MB)?</span>
-                        <i class="fa-solid fa-chevron-down faq-chevron"></i>
-                    </button>
-                    <div class="faq-answer">
-                        <p>Click any <strong>Download APK</strong> button on this site to download the fresh
-                            <code>vibentra.apk</code>. Open the downloaded file and tap <strong>Install</strong>. If
-                            prompted, enable <em>"Allow from this source"</em> in your Android settings.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         RELEASE NOTES & DOWNLOAD CONSOLE SECTION
-         ========================================================================== -->
-    <section class="releases-section" id="releases">
-        <div class="section-container">
-            <div class="section-header text-center">
-                <span class="section-tag"><i class="fa-solid fa-code-branch"></i> LATEST PRODUCTION RELEASE</span>
-                <h2>Vibentra v1.4.3 Milestone Release</h2>
-                <p>Released on October 14, 2026 • Local Taste Engine Slices, Room Query Stability, System Picker Safety
-                    & Bit-Perfect DSP.</p>
-            </div>
-
-            <div class="release-box glass-card">
-                <div class="release-header">
-                    <div>
-                        <span class="release-status"><i class="fa-solid fa-circle-check text-cyan"></i> OFFICIAL RELEASE
-                            • OCTOBER 14, 2026</span>
-                        <h2 class="release-title">Vibentra v1.4.3</h2>
-                        <p class="release-date"><i class="fa-regular fa-calendar-check"></i> Released on October 14,
-                            2026 • Build 2026.10 (v1.4.3-stable)</p>
-                    </div>
-                    <div class="release-actions" style="display: flex; gap: 12px; flex-wrap: wrap;">
-                        <a href="vibentra.apk" download="vibentra.apk" class="btn btn-primary glow-btn">
-                            <i class="fa-brands fa-android"></i> Download APK (60 MB)
-                        </a>
-                        <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"
-                            class="btn btn-github">
-                            <i class="fa-solid fa-globe"></i> Launch Web Version
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Latest Release Lead Notice -->
-                <div class="release-summary-lead">
-                    <p class="lead-text">
-                        <i class="fa-solid fa-bullhorn text-cyan"></i>
-                        <strong>The latest release for Vibentra is v1.4.3, released on October 14, 2026.</strong>
-                    </p>
-                    <p class="sub-lead-text">
-                        Here is a summary of the latest updates and additions:
-                    </p>
-                </div>
-
-                <!-- Categorized Changelog Grid -->
-                <div class="release-categories-grid">
-                    <!-- 1. Audio & Playback -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-cyan"><i class="fa-solid fa-headphones"></i></div>
-                            <h3>🎵 Audio & Playback</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Bit-Perfect USB-DAC Output (#545):</strong> Direct audio passthrough to external
-                                USB DACs (supports UAC1 and UAC2 devices, automatic sample rate switching, and volume
-                                control).
-                            </li>
-                            <li>
-                                <strong>Varispeed:</strong> Player setting that links pitch to playback speed for a
-                                tape-style speed-up/slow-down effect.
-                            </li>
-                            <li>
-                                <strong>New Crossfade Engine:</strong> Smoother transitions using an equal-power curve
-                                with adaptive track prebuffering.
-                            </li>
-                            <li>
-                                <strong>Enhanced Metadata Cleaning:</strong> Improves lyrics matching while preserving
-                                band names containing conjunctions/ampersands.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 2. Extension Sources (Addons) -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-teal"><i class="fa-solid fa-plug"></i></div>
-                            <h3>🔌 Extension Sources (Addons)</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Third-Party Content Extensions:</strong> Allows adding custom addon server URLs
-                                to pull in third-party audio streams into Search and native playback.
-                            </li>
-                            <li>
-                                <strong>Management Screen:</strong> Dedicated settings screen to toggle or manage
-                                individual addon sources with automatic URL scheme validation (https://).
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 3. Recommendations & AI Hub -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-purple"><i class="fa-solid fa-brain"></i></div>
-                            <h3>🧠 Recommendations & AI Hub</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Local Taste Engine (#542):</strong> Generates playlists directly on-device by
-                                evaluating play count, skip rates, likes, recency, time of day, and genre.
-                            </li>
-                            <li>
-                                <strong>Daily Taste Mix:</strong> Background service that periodically refreshes the "My
-                                Taste Mix" playlist every 24 hours without creating duplicates.
-                            </li>
-                            <li>
-                                <strong>Spotify Integration:</strong> Connect Spotify to fetch Spotify recommendation
-                                carousels alongside standard YouTube Music feeds.
-                            </li>
-                            <li>
-                                <strong>"Never Recommend Again":</strong> Context menu option to permanently blacklist
-                                tracks from recommendations.
-                            </li>
-                            <li>
-                                <strong>New AI Providers:</strong> Added Opper and API Route AI translation provider
-                                (#566).
-                            </li>
-                            <li>
-                                <strong>Custom AI Models & Testing:</strong> Custom model naming, test connection
-                                buttons for OpenRouter/DeepL, and an increased generation timeout (90s).
-                            </li>
-                            <li>
-                                <strong>Song DNA:</strong> Added smart Wikipedia fallbacks when metadata is missing.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 4. UI & Appearance -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-pink"><i class="fa-solid fa-palette"></i></div>
-                            <h3>🎨 UI & Appearance</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Apple Music-Style Player Menu:</strong> Redesigned player options menu with
-                                frosted glass styling.
-                            </li>
-                            <li>
-                                <strong>New Launcher Icons:</strong> Added community-requested launcher icons (Craft and
-                                Sadie Sink), circular icon masking, and alphabetical icon sorting.
-                            </li>
-                            <li>
-                                <strong>Home Carousel Overhaul:</strong> Quick Picks carousel enlarged to 360dp to
-                                prevent cropping square album covers.
-                            </li>
-                            <li>
-                                <strong>Ambient Mode Improvements:</strong> Lyrics remain centered in a 60% width block
-                                when album art is toggled off.
-                            </li>
-                            <li>
-                                <strong>Artist Screen:</strong> Made the Subscribe button a standalone rounded pill
-                                button.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 5. Haptics Overhaul (#527) -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-amber"><i class="fa-solid fa-mobile-screen"></i></div>
-                            <h3>📳 Haptics Overhaul (#527)</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Dedicated Haptics Menu:</strong> Comprehensive settings menu with intensity
-                                presets (Light, Medium, Strong).
-                            </li>
-                            <li>
-                                <strong>Granular Vibration Toggles:</strong> Granular toggles for touch, long-press,
-                                slider scrubbing, and scroll-boundary edge vibrations.
-                            </li>
-                        </ul>
-                    </div>
-
-                    <!-- 6. Architecture & Bug Fixes -->
-                    <div class="release-cat-card">
-                        <div class="cat-card-header">
-                            <div class="cat-icon-badge text-emerald"><i class="fa-solid fa-screwdriver-wrench"></i>
-                            </div>
-                            <h3>🛠️ Architecture & Bug Fixes</h3>
-                        </div>
-                        <ul class="cat-feature-list">
-                            <li>
-                                <strong>Room Query Stability:</strong> Stabilized SQLite recommendation relations in
-                                Quick Picks & Forgotten Favorites to eliminate NoSuchElementException crashes.
-                            </li>
-                            <li>
-                                <strong>Safe System Pickers:</strong> Added launchSafely wrapper catching
-                                ActivityNotFoundException/SecurityException when opening photo or document pickers.
-                            </li>
-                            <li>
-                                <strong>Local Taste Engine (Slices 2 & 3):</strong> Multi-source Last.fm recommendations
-                                with genre awareness bonus (+1.0) and YouTube signals extraction.
-                            </li>
-                            <li>
-                                <strong>Modularization (#550):</strong> Codebase refactored into :domain, :metadata,
-                                :dsp-core, and :audio-dsp modules.
-                            </li>
-                            <li>
-                                <strong>Ktor Upgrade:</strong> Updated Ktor from 3.4.0 to 3.6.0.
-                            </li>
-                            <li>
-                                <strong>Fixes:</strong>
-                                <div class="fixes-sublist">
-                                    <span>• Fixed playback stalling and loudness drops after network
-                                        disconnects/reconnects.</span>
-                                    <span>• Fixed streams cutting off prematurely before track ends.</span>
-                                    <span>• Fixed UI desync between the play/pause button and
-                                        crossfade/prebuffering.</span>
-                                    <span>• Resolved issues with blurred lyrics in Ambient Mode and double-Enter
-                                        required in Search.</span>
-                                </div>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==========================================================================
-         FOOTER
-         ========================================================================== -->
-    <footer class="footer">
-        <div class="footer-container">
-            <div class="footer-brand">
-                <div class="brand-logo">
-                    <img src="./images/vibentra-logo.png" alt="Vibentra Logo">
-                    <span>VIBENTRA</span>
-                </div>
-                <p>Designed & Developed by <strong>SRIVATSAN R</strong> • Where Vibes Connect.</p>
-            </div>
-
-            <div class="footer-links">
-                <a href="https://vibentra.vercel.app/" target="_blank" rel="noopener noreferrer"><i
-                        class="fa-solid fa-globe"></i> Live Web App</a>
-                <a href="https://github.com/srivatsan2007/Vibentra" target="_blank" rel="noopener noreferrer"><i
-                        class="fa-brands fa-github"></i> GitHub Repository</a>
-                <a href="vibentra.apk" download="vibentra.apk"><i class="fa-brands fa-android"></i>
-                    Android APK (60 MB)</a>
-            </div>
-
-            <div class="footer-copyright">
-                <p>&copy; 2026 Vibentra Music Ecosystem. Built by SRIVATSAN R. All rights reserved.</p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Back to Top Floating Interactive Button with Circular Progress -->
-    <button class="back-to-top" id="backToTopBtn" aria-label="Back to Top" title="Back to top">
-        <svg class="progress-ring" width="50" height="50" viewBox="0 0 50 50">
-            <circle class="progress-ring-circle-bg" stroke="rgba(139, 92, 246, 0.15)" stroke-width="3"
-                fill="transparent" r="21" cx="25" cy="25" />
-            <circle class="progress-ring-circle" id="progressRingCircle" stroke="#8B5CF6" stroke-width="3"
-                stroke-dasharray="131.95" stroke-dashoffset="131.95" fill="transparent" r="21" cx="25" cy="25" />
-        </svg>
-        <i class="fa-solid fa-arrow-up"></i>
-    </button>
-
-    <!-- Floating Auto-Download Countdown Toast Banner -->
-    <div class="auto-download-banner" id="autoDownloadBanner">
-        <div class="banner-inner">
-            <div class="banner-spinner">
-                <svg class="banner-ring" width="44" height="44" viewBox="0 0 44 44">
-                    <circle class="banner-ring-bg" cx="22" cy="22" r="18" stroke="rgba(139, 92, 246, 0.2)"
-                        stroke-width="3" fill="transparent" />
-                    <circle class="banner-ring-fill" id="bannerRingFill" cx="22" cy="22" r="18" stroke="#22D3EE"
-                        stroke-width="3" stroke-dasharray="113.1" stroke-dashoffset="0" fill="transparent" />
-                </svg>
-                <span class="banner-sec" id="bannerSec">10s</span>
-            </div>
-            <div class="banner-info">
-                <div class="banner-title"><i class="fa-solid fa-bolt text-cyan"></i> Automatic APK Download (v1.4.3)
-                </div>
-                <p class="banner-sub" id="bannerSubText"><code>vibentra.apk</code> (60 MB) will start downloading in <b
-                        id="bannerCount">10</b> seconds.</p>
-            </div>
-            <div class="banner-buttons">
-                <button class="btn btn-primary btn-sm glow-btn" id="bannerDownloadNowBtn">
-                    <i class="fa-solid fa-download"></i> Download Now
-                </button>
-                <button class="banner-cancel-btn" id="bannerCancelBtn" title="Cancel automatic download">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Custom Portfolio Interactive JS -->
-    <script src="./script.js"></script>
+<div class="prog" id="prog"></div>
+<nav><div class="wrap">
+<a class="logo" href="#top"><img src="./images/vibentra-logo.png" alt="">Vibentra</a>
+<div class="nl"><a href="#app">About</a><a href="#work">Features</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a href="#creator">Creator</a></div>
+<a class="btn fill navapk" href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest/download/vibentra.apk" data-apk>Get the APK</a>
+<button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+</div>
+<div class="menu" id="menu"><a href="#app">About</a><a href="#work">Features</a><a href="#releases">Releases</a><a href="#faq">FAQ</a><a href="#creator">Creator</a><a href="#get">Download</a></div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+<h1 class="big" id="big" aria-label="Vibentra"></h1>
+<p class="tag">Next-Gen Music Streaming Ecosystem | Where Vibes Connect</p>
+<div class="row">
+<div>
+<p class="lead">A free, ad-free music app for Android and the web. Designed and built end to end by SRIVATSAN R.</p>
+<div class="cta"><a class="btn fill" href="https://vibentra.vercel.app/" target="_blank" rel="noopener">Play in browser</a><a class="btn" href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">Source code</a></div>
+</div>
+<dl><dt>Role</dt><dd>Design, Android, web, backend</dd><dt>Stack</dt><dd>Kotlin, JavaScript, C++, Ktor</dd><dt>Release</dt><dd>v1.4.4, November 2026</dd><dt>Status</dt><dd>Live and open source</dd></dl>
+</div>
+</div></header>
+
+<div class="tick" aria-hidden="true"><div class="trk"><span>Free and ad-free</span><span>10-band equalizer</span><span>Synced lyrics</span><span>Home-screen widgets</span><span>Plays with the screen off</span><span>Open source</span><span>Free and ad-free</span><span>10-band equalizer</span><span>Synced lyrics</span><span>Home-screen widgets</span><span>Plays with the screen off</span><span>Open source</span></div></div>
+
+<section style="padding:70px 0 10px"><div class="wrap"><div class="stats">
+<div><b data-to="10">0</b><span>equalizer bands</span></div>
+<div><b data-to="320">0</b><span>kbps streaming</span></div>
+<div><b data-to="60.5" data-dec="1">0</b><span>MB Android app</span></div>
+<div><b data-to="0">0</b><span>ads, ever</span></div>
+</div></div></section>
+
+
+<section id="app"><div class="wrap ab">
+<div class="art"><img src="./images/vibentra-logo.png" alt="Vibentra app icon"><span>Free</span><span>No ads</span><span>Open source</span></div>
+<div>
+<span class="lbl">About the app</span>
+<h2 class="s" style="margin-bottom:24px">Where vibes connect</h2>
+<p>Vibentra is a music streaming app for Android and the web. It plays full-length tracks, lets you shape the sound with a 10-band equalizer, and keeps playing when your phone is locked.</p>
+<p>It is completely free with no ads. The source code is on GitHub, and every playlist you delete stays deleted across devices.</p>
+<div class="cta" style="margin:0"><a class="btn fill" href="https://vibentra.vercel.app/" target="_blank" rel="noopener">Try the web app</a><a class="btn" href="#faq">Read the FAQ</a></div>
+</div></div></section>
+
+<section class="dark" id="work"><div class="wrap">
+<h2>What it does</h2>
+<div class="idx">
+<ul class="rows" id="rows"></ul>
+<aside class="prev" aria-live="polite"><div><h3 id="pt"></h3><p id="pd"></p></div><div class="viz" id="viz"></div></aside>
+</div></div></section>
+
+<section id="stack"><div class="wrap">
+<h2 class="s">How it’s built</h2>
+<div class="stack">
+<div><h3>Kotlin</h3><p>Jetpack Compose UI, background playback service and home widgets.</p></div>
+<div><h3>JavaScript</h3><p>The web app and this site, with the Web Audio API and no heavy framework.</p></div>
+<div><h3>C++</h3><p>Audio engine with bit-perfect USB DAC output, equalizer and crossfade.</p></div>
+<div><h3>Ktor + Firebase</h3><p>Stream extraction, recommendations and cloud sync for playlists.</p></div>
+</div></div></section>
+
+<section id="releases" style="padding-top:20px"><div class="wrap">
+<span class="lbl">Latest release · v1.4.4 · November 2026</span>
+<h2 class="s">What’s new</h2>
+<div class="rel">
+<div><h3>Audio</h3><ul><li>Bit-perfect USB DAC output</li><li>Varispeed tape-style speed control</li><li>Smoother equal-power crossfade</li><li>Better metadata cleaning for lyrics</li></ul></div>
+<div><h3>Discover</h3><ul><li>On-device Taste Engine and daily mix</li><li>Spotify recommendations alongside YouTube Music</li><li>Add third-party sources as extensions</li><li>“Never recommend again” option</li></ul></div>
+<div><h3>Look and fixes</h3><ul><li>Apple Music-style player menu</li><li>New launcher icons and haptics settings</li><li>Fixed stalls after network drops</li><li>Fixed crashes in Quick Picks</li></ul></div>
+</div></div></section>
+
+<section id="creator" style="padding-top:20px"><div class="wrap cr">
+<img src="./images/srivatsan-creator.jpg" alt="SRIVATSAN R">
+<div>
+<span class="lbl">Creator</span>
+<h2 class="s" style="margin-bottom:0;max-width:11ch">SRIVATSAN R</h2>
+<p>Full-stack developer and UI/UX designer building web and mobile apps with close attention to how they look, move and sound.</p>
+<div class="tags"><span>Kotlin</span><span>JavaScript</span><span>C++</span><span>Firebase</span><span>UI/UX</span></div>
+<div class="cta" style="margin:0"><a class="btn fill" href="https://srivatsan-portfolio.vercel.app/" target="_blank" rel="noopener">View portfolio</a><a class="btn" href="https://github.com/srivatsan2007" target="_blank" rel="noopener">GitHub</a></div>
+</div></div></section>
+
+<section id="faq" style="padding-top:20px"><div class="wrap">
+<span class="lbl">FAQ</span>
+<h2 class="s">Questions, answered</h2>
+<div class="faq">
+<details><summary>Is Vibentra really free?</summary><p>Yes. It has no ads and no subscription, and the source code is open on GitHub.</p></details>
+<details><summary>Where does the music come from?</summary><p>Albums and playlists load their full tracklists from YouTube Music and Spotify recommendation feeds. You can also add third-party sources as extensions.</p></details>
+<details><summary>What happens when I delete a playlist?</summary><p>It stays deleted. The playlist is removed from your device and from cloud sync, so it never comes back after a restart or sync.</p></details>
+<details><summary>Does music keep playing when my screen is off?</summary><p>Yes. Vibentra uses a background audio service and media controls, so playback continues when the phone is locked or you switch apps.</p></details>
+<details><summary>How do I use the equalizer?</summary><p>Open Settings, then Sound &amp; DSP Studio. You can adjust the 10 bands, add bass boost up to +15 dB, turn on the spatial virtualizer, and change playback speed from 0.5x to 2.0x.</p></details>
+<details><summary>How do I install the Android app?</summary><p>Download the APK and open it. If Android asks, allow installs from this source, then tap Install. It needs Android 8.0 or newer.</p></details>
+</div></div></section>
+
+<section id="get" style="padding-top:20px"><div class="wrap"><div class="get">
+<div>
+<h2>Install Vibentra</h2>
+<p>Free, no ads, Android 8.0 and newer. Version 1.4.4 · 60.5 MB.</p>
+<div class="cta" style="margin:0"><a class="btn fill" href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest/download/vibentra.apk" data-apk>Download APK</a><a class="btn" href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">Release notes</a></div>
+</div>
+<ol>
+<li><span><b>Download the APK</b>Tap the button on your phone.</span></li>
+<li><span><b>Allow the install</b>Turn on “Allow from this source” if Android asks.</span></li>
+<li><span><b>Open and press play</b>Then add a widget to your home screen.</span></li>
+</ol>
+</div></div></section>
+
+<footer><div class="wrap"><span>© 2026 Vibentra · Where Vibes Connect · Built by SRIVATSAN R</span><span><a href="https://vibentra.vercel.app/" target="_blank" rel="noopener">Web app</a> · <a href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">GitHub</a></span></div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+<div class="ring"><svg width="48" height="48" viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" id="fg" cx="24" cy="24" r="20"/></svg><b id="sec">30</b></div>
+<p><strong id="tt">Android app download</strong><span id="ts">Starts in 30 seconds from the latest GitHub release.</span></p>
+<button class="btn fill" id="now" type="button">Download now</button>
+<button class="x" id="cancel" type="button" aria-label="Cancel automatic download">&times;</button>
+</div>
+<script>
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* hero: wordmark letters rise, then the record rolls in and settles */
+const big=document.getElementById('big');
+'Vibentra'.split('').forEach((c,i)=>big.insertAdjacentHTML('beforeend',`<span style="transition-delay:${i*.07}s" aria-hidden="true">${c}</span>`));
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.add('loaded')));
+/* features index */
+const F=[
+['Real full tracks','Streams','Albums load their complete, authentic tracklists from YouTube Music and Spotify feeds, with no placeholder songs.',[40,70,55,90,60,80,45,65]],
+['10-band equalizer','31 Hz–16 kHz','Shape the sound from sub-bass to air, with up to +15 dB of bass boost and a 3D spatial virtualizer.',[95,80,55,30,20,35,50,70]],
+['Synced lyrics','Translated','Lines highlight in time with the song and show a translation underneath, so you can follow in your language.',[30,50,90,40,75,35,60,45]],
+['Home-screen widgets','Android','A spinning turntable widget and a player widget control playback without opening the app.',[60,60,60,100,100,60,60,60]],
+['Cloud sync guard','Firebase','Delete a playlist once and it stays deleted across devices and restarts.',[85,70,55,45,35,25,20,15]]];
+const rows=document.getElementById('rows'),viz=document.getElementById('viz');
+for(let i=0;i<8;i++)viz.appendChild(document.createElement('i'));
+F.forEach((f,i)=>{const li=document.createElement('li');li.innerHTML=`<button type="button">${f[0]}<small>${f[1]}</small></button>`;rows.appendChild(li);
+ const b=li.firstChild;const show=()=>{rows.querySelectorAll('button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const pv=document.querySelector('.prev');pv.classList.remove('swap');void pv.offsetWidth;pv.classList.add('swap');document.getElementById('pt').textContent=f[0];document.getElementById('pd').textContent=f[2];
+  viz.querySelectorAll('i').forEach((el,k)=>el.style.height=f[3][k]+'%')};
+ b.addEventListener('mouseenter',show);b.addEventListener('focus',show);b.addEventListener('click',show);if(i===0)show()});
+
+/* APK: latest GitHub release + 30 s auto-download */
+(function(){
+ const REPO='srivatsan2007/VIBENTRA_1',FALLBACK='https://github.com/srivatsan2007/VIBENTRA_1/releases/latest/download/vibentra.apk',SECS=30;
+ let url=FALLBACK,left=SECS,timer=null,done=false;
+ const $=id=>document.getElementById(id),toast=$('toast'),fg=$('fg'),sec=$('sec');
+ const seen=()=>{try{return sessionStorage.getItem('apkAuto')}catch(e){return null}};
+ const mark=v=>{try{sessionStorage.setItem('apkAuto',v)}catch(e){}};
+ const setLinks=u=>document.querySelectorAll('[data-apk]').forEach(a=>a.href=u);
+ /* use the real asset name if it is not vibentra.apk */
+ fetch('https://api.github.com/repos/'+REPO+'/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
+  const a=j&&j.assets&&j.assets.find(x=>/\.apk$/i.test(x.name));
+  if(a){url=a.browser_download_url;setLinks(url)}
+ }).catch(()=>{});
+ function go(){
+  if(done)return;done=true;clearInterval(timer);mark('done');
+  const a=document.createElement('a');a.href=url;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  sec.textContent='\u2713';fg.style.strokeDashoffset=0;
+  $('tt').textContent='Download started';
+  $('ts').textContent='If nothing downloads, use the Download APK button.';
+  $('now').style.display='none';
+  setTimeout(()=>toast.classList.remove('show'),6000);
+ }
+ function stop(){clearInterval(timer);mark('cancel');toast.classList.remove('show')}
+ $('now').onclick=go;$('cancel').onclick=stop;
+ document.querySelectorAll('[data-apk]').forEach(a=>a.addEventListener('click',()=>{done=true;clearInterval(timer);mark('done');toast.classList.remove('show')}));
+ if(seen())return;
+ setTimeout(()=>toast.classList.add('show'),600);
+ timer=setInterval(()=>{
+  left--;sec.textContent=left;
+  $('ts').textContent='Starts in '+left+' second'+(left===1?'':'s')+' from the latest GitHub release.';
+  fg.style.strokeDashoffset=125.7*(1-left/SECS)*-1;
+  if(left<=0)go();
+ },1000);
+})();
+document.querySelectorAll('img').forEach(i=>{i.addEventListener('error',()=>i.classList.add('broken'));});
+document.getElementById('burger').onclick=function(){const o=document.getElementById('menu').classList.toggle('open');this.setAttribute('aria-expanded',o)};
+document.querySelectorAll('#menu a').forEach(a=>a.addEventListener('click',()=>{document.getElementById('menu').classList.remove('open');document.getElementById('burger').setAttribute('aria-expanded','false')}));
+/* motion: progress bar, scroll-spin, reveals, counters */
+(function(){
+ const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ const prog=document.getElementById('prog'),nav=document.querySelector('nav');
+ let lastY=scrollY,boost=0,tick=false;
+ function onScroll(){if(tick)return;tick=true;requestAnimationFrame(()=>{
+  const h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.transform='scaleX('+(h>0?scrollY/h:0)+')';
+  nav.classList.toggle('scrolled',scrollY>30);
+  boost=Math.min(6,boost+Math.abs(scrollY-lastY)/14);lastY=scrollY;tick=false})}
+ addEventListener('scroll',onScroll,{passive:true});onScroll();
+ const sel='.wrap>.lbl,.wrap>.s,.dark .wrap>h2,.ab>*,.cr>*,.rows li,.prev,.stack div,.rel div,.faq details,.get';
+ const els=[...document.querySelectorAll(sel)];
+ if(!rm&&'IntersectionObserver' in window){
+  els.forEach(el=>{el.classList.add('rv');el.style.transitionDelay=(Array.from(el.parentNode.children).indexOf(el)%5)*.09+'s'});
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;io.unobserve(el);el.classList.add('in');
+   setTimeout(()=>{el.classList.remove('rv','in');el.style.transitionDelay=''},1500)}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  els.forEach(el=>io.observe(el));
+ }
+ document.querySelectorAll('[data-to]').forEach(el=>{const to=+el.dataset.to,dec=+(el.dataset.dec||0);
+  const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();
+   if(rm){el.textContent=to.toFixed(dec);return}
+   const t0=performance.now();(function f(n){const p=Math.min(1,(n-t0)/1600);el.textContent=(to*(1-Math.pow(1-p,3))).toFixed(dec);if(p<1)requestAnimationFrame(f)})(t0)},{threshold:.6});io.observe(el)});
+})();
+</script>
 </body>
-
 </html>
