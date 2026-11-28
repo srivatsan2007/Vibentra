@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vibentra Desktop – Sound of India | Music, built natively for desktop</title>
+<meta name="description" content="Vibentra Desktop: the official desktop client for Vibentra. Hardware-accelerated, synced lyrics, 10-band EQ and offline caching.">
+<link rel="icon" type="image/png" href="./images/vibentra-logo.png">
+<link rel="apple-touch-icon" href="./images/vibentra-logo.png">
+<meta property="og:image" content="./images/vibentra-logo-full.png">
+<meta property="og:title" content="Vibentra Desktop – Sound of India">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--olive:#2F3A17;--olive2:#4C5B22;--moss:#76893A;--pista:#C5E38E;--mint:#E3F1C2;--paper:#F3F7E6;--ink:#1B220D;--d:'Syne',system-ui,sans-serif;--b:'Figtree',system-ui,sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.05rem/1.65 var(--b);overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:1;letter-spacing:-.03em}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+section{padding:90px 0}
+:focus-visible{outline:3px solid var(--olive);outline-offset:3px}
+.lbl{font-weight:700;font-size:.85rem;color:var(--moss);letter-spacing:.08em;text-transform:uppercase;display:block;margin-bottom:14px}
+.hd{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:44px}
+.hd h2{font-size:clamp(2.1rem,4.6vw,3.6rem);color:var(--olive);max-width:16ch}
+.hd p{max-width:36ch;color:var(--olive2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 26px;border-radius:99px;border:1.5px solid var(--olive);font:700 .95rem var(--b);background:none;color:var(--olive);cursor:pointer;transition:background .2s,color .2s,transform .2s}
+.btn:hover{background:var(--olive);color:var(--pista);transform:translateY(-2px)}
+.btn.fill{background:var(--olive);color:var(--pista)}
+.btn.fill:hover{background:var(--pista);color:var(--olive)}
+nav{position:sticky;top:0;z-index:40;background:#F3F7E6ee;backdrop-filter:blur(10px);border-bottom:1.5px solid var(--olive)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:66px;gap:16px}
+.logo{display:flex;gap:10px;align-items:center;font:800 1.2rem var(--d)}
+.logo img{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--olive)}
+.logo img.broken{visibility:hidden}
+.nl{display:flex;gap:26px;font-weight:500;align-items:center}
+.nl a:hover{text-decoration:underline;text-underline-offset:5px}
+/* hero */
+.hero{padding:70px 0 40px}
+.hero .g{display:grid;grid-template-columns:1fr 1.15fr;gap:50px;align-items:center}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);color:var(--olive)}
+.hero p.lead{font-size:1.2rem;color:var(--olive2);margin:24px 0 30px;max-width:38ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.det{margin-top:18px;color:var(--moss);font-weight:700;font-size:.92rem}
+/* mock window */
+.win{background:var(--pista);border:2px solid var(--olive);border-radius:28px;box-shadow:10px 10px 0 var(--olive);padding:14px}
+.scr{background:var(--olive);border-radius:16px;overflow:hidden;color:var(--mint);border:2px solid var(--ink)}
+.bar{display:flex;gap:6px;padding:10px 14px;border-bottom:1.5px solid var(--olive2);align-items:center;font:700 .78rem var(--b);color:var(--moss)}
+.bar i{width:10px;height:10px;border-radius:50%;background:var(--moss)}.bar span{margin-left:10px}
+.app{display:grid;grid-template-columns:76px 1fr 1fr;min-height:300px}
+.side{border-right:1.5px solid var(--olive2);padding:14px 8px;display:grid;gap:14px;align-content:start;text-align:center;font-size:.68rem;color:var(--moss)}
+.side b{display:block;width:22px;height:22px;border-radius:7px;background:var(--olive2);margin:0 auto 3px}
+.side div:first-child b{background:var(--pista)}
+.pl{padding:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.art{width:min(150px,100%);aspect-ratio:1;border-radius:18px;background:conic-gradient(from 200deg,var(--moss),var(--pista),var(--olive2),var(--moss));display:grid;place-items:center;border:2px solid var(--pista)}
+.art i{width:34%;aspect-ratio:1;border-radius:50%;background:var(--olive);border:3px solid var(--paper);animation:sp 6s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pl h4{font:800 1rem var(--d)}.pl small{color:var(--moss);font-size:.75rem}
+.prog{width:100%;height:5px;border-radius:9px;background:var(--olive2)}.prog i{display:block;width:42%;height:100%;border-radius:9px;background:var(--pista)}
+.ctl{display:flex;gap:12px;align-items:center}.ctl i{width:12px;height:12px;border-radius:50%;background:var(--olive2)}.ctl i:nth-child(2){width:30px;height:30px;background:var(--pista)}
+.ly{padding:18px;border-left:1.5px solid var(--olive2);display:grid;align-content:center;gap:12px}
+.tabs2{display:flex;gap:6px;font-size:.7rem;font-weight:700}.tabs2 span{padding:3px 10px;border-radius:99px;border:1px solid var(--olive2)}.tabs2 span:nth-child(2){background:var(--pista);color:var(--olive)}
+.ly p{font:800 1rem var(--d);color:var(--olive2);transition:color .4s}
+.ly p.on{color:var(--pista);font-size:1.2rem}
+/* showcase */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+.card{border:1.5px solid var(--olive);border-radius:28px;background:var(--mint);overflow:hidden;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--olive)}
+.shot{background:var(--olive);height:290px;display:grid;place-items:center;color:var(--mint);position:relative;overflow:hidden}
+.shot .tg{position:absolute;top:14px;right:14px;display:flex;gap:4px;font:700 .72rem var(--b)}
+.shot .tg span{padding:4px 12px;border-radius:99px;background:var(--olive2)}.shot .tg span.on{background:var(--pista);color:var(--olive)}
+.shot .art{width:170px}
+.lines{display:grid;gap:14px;font:800 1.15rem var(--d);color:var(--olive2);padding:0 30px;width:100%}
+.lines .on{color:var(--pista);font-size:1.5rem}
+.card .tx{padding:24px 28px 28px}.card h3{font-size:1.4rem;margin-bottom:8px;color:var(--olive)}.card p{color:var(--olive2);font-size:.97rem}
+/* features */
+.fg{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.f{border:1.5px solid var(--olive);border-radius:28px;padding:28px;background:var(--paper);transition:transform .25s,box-shadow .25s,background .25s}
+.f:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--olive);background:var(--mint)}
+.f .pill{display:inline-block;padding:4px 14px;border-radius:99px;background:var(--pista);border:1.5px solid var(--olive);font-weight:700;font-size:.8rem;margin-bottom:16px}
+.f h3{font-size:1.3rem;margin-bottom:10px;color:var(--olive)}.f p{font-size:.96rem;color:var(--olive2)}
+/* specs */
+.dark{background:var(--olive);color:var(--mint);border-radius:44px 44px 0 0}
+.dark .hd h2{color:var(--pista)}
+.sp{display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.panel{border:1.5px solid var(--olive2);border-radius:28px;padding:30px;background:#36421b}
+.panel h3{font-size:1.4rem;color:var(--pista);margin-bottom:12px}
+.row{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1.5px solid var(--olive2);align-items:center}
+.row:last-child{border:0}.row b{font-weight:700;color:var(--pista)}.row span{color:var(--mint);text-align:right;font-size:.95rem}
+.ks{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+kbd{font:700 .85rem ui-monospace,Consolas,monospace;padding:4px 11px;border-radius:10px;border:1.5px solid var(--moss);background:var(--olive);color:var(--pista)}
+/* download */
+.dl{background:var(--pista);border:2px solid var(--olive);border-radius:36px;box-shadow:10px 10px 0 var(--olive);padding:34px}
+.os{display:flex;gap:8px;border-bottom:1.5px solid var(--olive);padding-bottom:18px;margin-bottom:24px;flex-wrap:wrap}
+.os button{padding:10px 24px;border-radius:99px;border:1.5px solid transparent;background:none;font:700 1rem var(--b);color:var(--olive2);cursor:pointer}
+.os button.on{border-color:var(--olive);background:var(--paper);color:var(--olive)}
+.pk{display:none;grid-template-columns:1fr 1fr;gap:20px}.pk.on{display:grid;animation:swp .45s both}
+@keyframes swp{from{opacity:.2;transform:translateY(12px)}to{opacity:1;transform:none}}
+.pk div{background:var(--paper);border:1.5px solid var(--olive);border-radius:24px;padding:24px}
+.pk h3{font-size:1.25rem;color:var(--olive)}.pk p{color:var(--olive2);font-size:.92rem;margin:6px 0 18px}.pk .btn{width:100%}
+.dl .ft{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:24px;padding-top:18px;border-top:1.5px solid var(--olive);font-size:.92rem;color:var(--olive)}
+.dl .ft a{font-weight:700;text-decoration:underline;text-underline-offset:4px}
+footer{padding:40px 0;border-top:1.5px solid var(--olive);margin-top:90px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;font-size:.92rem;color:var(--olive2)}
+footer nav2 a,footer .lk a{margin-left:18px}footer a:hover{text-decoration:underline}
+.rv{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+@media(max-width:900px){.nl a:not(.btn){display:none}.hero .g,.two,.sp,.pk{grid-template-columns:1fr}.fg{grid-template-columns:1fr 1fr}.dark{border-radius:28px 28px 0 0}section{padding:64px 0}}
+@media(max-width:600px){.wrap{padding:0 20px}.fg{grid-template-columns:1fr}.app{grid-template-columns:56px 1fr}.ly{display:none}.dl{padding:20px;border-radius:26px;box-shadow:6px 6px 0 var(--olive)}.row{flex-direction:column;align-items:flex-start;gap:4px}.row span{text-align:left}.ks{justify-content:flex-start}.cta .btn{flex:1 1 auto}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+.scr img{display:block;width:100%;height:auto}.zoom{cursor:zoom-in}
+.shots{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.shots .shot{height:auto;aspect-ratio:16/10;display:block;background:var(--olive)}
+.shots .shot img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .5s}
+.shots .card:hover .shot img{transform:scale(1.03)}
+.lb{position:fixed;inset:0;background:#1B220Dd9;display:none;place-items:center;z-index:100;padding:24px;cursor:zoom-out}
+.lb.on{display:grid}.lb img{max-width:100%;max-height:100%;border-radius:16px;border:2px solid var(--pista)}
+@media(max-width:900px){.shots{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="index.html"><img src="./images/vibentra-logo.png" alt="">Vibentra</a>
+<div class="nl"><a href="#showcase">Showcase</a><a href="#features">Features</a><a href="#specs">Specs</a><a href="#download">Download</a><a href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">GitHub</a><a class="btn fill" href="#download">Get Vibentra</a></div>
+</div></nav>
+
+<header class="hero"><div class="wrap g">
+<div>
+<span class="lbl">Vibentra Desktop</span>
+<h1>Your music, built natively for desktop.</h1>
+<p class="lead">The official desktop client for the Vibentra app. Hardware-accelerated rendering, full-screen 3D art and synced lyrics, podcasts, 10-band EQ, and offline caching.</p>
+<div class="cta"><a class="btn fill" href="#download" id="dlmain">Download for Windows</a><a class="btn" href="#download">All platforms</a><a class="btn" href="index.html#get">Vibentra Android</a></div>
+<p class="det" id="det">Detected Windows (x64)</p>
+</div>
+<div class="win"><div class="scr"><div class="bar"><i></i><i></i><i></i><span>Vibentra</span></div><img class="zoom" src="./images/desktop-player.webp" alt="Vibentra Desktop now playing screen with the Up next queue" width="1600" height="831"></div></div>
+</div></header>
+
+<section id="showcase"><div class="wrap">
+<div class="hd"><div><span class="lbl">In action</span><h2>Home, Explore &amp; Podcasts</h2></div><p>Browse trending playlists, new releases and podcasts, with the full player one click away. Click any screenshot to enlarge.</p></div>
+<div class="shots"><div class="card rv"><div class="shot"><img class="zoom" src="./images/desktop-home.webp" alt="Vibentra Desktop Home screen" loading="lazy" width="1600" height="835"></div><div class="tx"><h3>Home</h3><p>Hitlists and mixes, with a mini player always docked at the bottom.</p></div></div><div class="card rv"><div class="shot"><img class="zoom" src="./images/desktop-explore.webp" alt="Vibentra Desktop Explore screen" loading="lazy" width="1600" height="835"></div><div class="tx"><h3>Explore</h3><p>New albums and singles and popular episodes, all in one view.</p></div></div><div class="card rv"><div class="shot"><img class="zoom" src="./images/desktop-podcasts.webp" alt="Vibentra Desktop Podcasts screen" loading="lazy" width="1600" height="835"></div><div class="tx"><h3>Podcasts</h3><p>Popular shows and episodes, with search across songs, albums, artists and podcasts.</p></div></div></div></div></section>
+
+<section id="features" style="padding-top:10px"><div class="wrap">
+<div class="hd"><div><span class="lbl">Capabilities</span><h2>Built for daily listening</h2></div><p>Every player surface, audio tool, and library feature runs natively on your desktop.</p></div>
+<div class="fg">
+<div class="f rv"><span class="pill">Performance</span><h3>Native Go + Hardware UI</h3><p>Compiled native application with GPU-accelerated rendering, fast startup, and minimal background resource usage across macOS, Windows, and Linux.</p></div>
+<div class="f rv"><span class="pill">macOS Notch &amp; Tray</span><h3>Notch &amp; Menu Bar Players</h3><p>Compact dynamic MacBook notch island with wavy progress scrubber and current lyric line, paired with a menu bar mini player and Up Next queue.</p></div>
+<div class="f rv"><span class="pill">Audio Engine</span><h3>10-Band EQ &amp; Crossfade</h3><p>Shape 10 frequency bands from 31 Hz to 16 kHz without restarting playback, enable track crossfade, normalize loudness, and switch audio outputs.</p></div>
+<div class="f rv"><span class="pill">Appearance</span><h3>Material You &amp; Dynamic Themes</h3><p>Pick Monochrome, Tonal Spot, Vibrant, Expressive, or Gradient Aurora palettes with automatic album art color extraction and Matugen support.</p></div>
+<div class="f rv"><span class="pill">Library &amp; Offline</span><h3>Local Cache, Downloads &amp; Stats</h3><p>Cache played tracks automatically, save songs for offline listening, browse on-device Listening Stats, and keep your music library in sync.</p></div>
+<div class="f rv"><span class="pill">Integrations</span><h3>Discord RPC, Shortcuts &amp; MCP</h3><p>Broadcast your current track to Discord Rich Presence, control playback with global or custom shortcuts, and expose a local MCP server for AI tools.</p></div>
+</div></div></section>
+
+<section class="dark" id="specs"><div class="wrap">
+<div class="hd"><div><span class="lbl" style="color:var(--moss)">Specs</span><h2>Under the hood</h2></div></div>
+<div class="sp">
+<div class="panel rv"><h3>System &amp; Audio Pipeline</h3>
+<div class="row"><b>Runtime</b><span>Go native binary · Hardware-accelerated UI</span></div>
+<div class="row"><b>Playback &amp; Decoding</b><span>yt-dlp stream resolution · FFmpeg audio decoding</span></div>
+<div class="row"><b>Equalizer</b><span>10 bands (31 Hz – 16 kHz) + presets</span></div>
+<div class="row"><b>Transitions</b><span>Gapless &amp; configurable crossfade</span></div>
+<div class="row"><b>Release Source</b><span>github.com/srivatsan2007/VIBENTRA_1</span></div>
+<div class="row"><b>Update Delivery</b><span>Version tag check → GitHub releases</span></div></div>
+<div class="panel rv"><h3>Keyboard Shortcuts</h3>
+<div class="row"><b>Search</b><div class="ks"><kbd>Ctrl K</kbd><kbd>Ctrl F</kbd></div></div>
+<div class="row"><b>Home · Explore · Library</b><div class="ks"><kbd>Ctrl 1</kbd><kbd>Ctrl 2</kbd><kbd>Ctrl 3</kbd></div></div>
+<div class="row"><b>Open Settings</b><div class="ks"><kbd>Ctrl ,</kbd></div></div>
+<div class="row"><b>Refresh View</b><div class="ks"><kbd>Ctrl R</kbd></div></div>
+<div class="row"><b>Close Player / Full Screen</b><div class="ks"><kbd>Esc</kbd></div></div>
+<div class="row"><b>Zoom In / Out / Reset</b><div class="ks"><kbd>Ctrl =</kbd><kbd>Ctrl -</kbd><kbd>Ctrl 0</kbd></div></div>
+<p style="margin-top:10px;font-size:.8rem;color:var(--moss)">On macOS, use ⌘ instead of Ctrl.</p></div>
+</div></div></section>
+
+<section id="download" style="padding-bottom:0"><div class="wrap">
+<div class="hd"><div><span class="lbl" id="rel">Direct GitHub releases</span><h2>Download for your platform</h2></div><p>One-click downloads fetched live from the latest Vibentra Desktop release.</p></div>
+<div class="dl rv">
+<div class="os" id="os"><button data-os="mac">macOS</button><button data-os="win" class="on">Windows</button><button data-os="lin">Linux</button></div>
+<div class="pk" id="p-mac"><div><h3>macOS Disk Image</h3><p>macOS · .dmg</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div><div><h3>macOS Archive</h3><p>macOS · .zip archive</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div></div>
+<div class="pk on" id="p-win"><div><h3>Windows Installer (x64)</h3><p>Windows 10 / 11 · .exe setup</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div><div><h3>Windows Portable</h3><p>Windows 10 / 11 · .zip archive</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div></div>
+<div class="pk" id="p-lin"><div><h3>Linux AppImage</h3><p>Most distributions · .AppImage</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div><div><h3>Linux Package</h3><p>Debian / Ubuntu · .deb</p><a class="btn" data-rel href="https://github.com/srivatsan2007/VIBENTRA_1/releases/latest">Download</a></div></div>
+<div class="ft"><span>Packages served directly from <a href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">VIBENTRA_1</a>.</span><a href="https://github.com/srivatsan2007/VIBENTRA_1/releases" target="_blank" rel="noopener">All releases →</a></div>
+</div></div></section>
+
+<div class="lb" id="lb" role="dialog" aria-label="Screenshot preview"><img alt=""></div>
+<footer><div class="wrap"><span>Vibentra Desktop · Desktop client for <a href="index.html"><u>Vibentra</u></a> · Built by SRIVATSAN R</span><span class="lk"><a href="index.html">Vibentra App</a><a href="https://github.com/srivatsan2007/VIBENTRA_1" target="_blank" rel="noopener">Desktop Repo</a><a href="https://github.com/srivatsan2007/VIBENTRA_1/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/srivatsan2007/VIBENTRA_1/issues" target="_blank" rel="noopener">Issues</a></span></div></footer>
+
+<script>
+/* OS tabs + auto-detect */
+const tabs=[...document.querySelectorAll('#os button')];
+function setOS(k){tabs.forEach(b=>b.classList.toggle('on',b.dataset.os===k));document.querySelectorAll('.pk').forEach(p=>p.classList.toggle('on',p.id==='p-'+k))}
+tabs.forEach(b=>b.addEventListener('click',()=>setOS(b.dataset.os)));
+const ua=(navigator.userAgent||'').toLowerCase();
+const k=ua.includes('mac')?'mac':ua.includes('linux')&&!ua.includes('android')?'lin':'win';
+const names={mac:'macOS',win:'Windows (x64)',lin:'Linux'};
+document.getElementById('det').textContent='Detected '+names[k];
+document.getElementById('dlmain').textContent='Download for '+names[k].replace(' (x64)','');
+setOS(k);
+/* live release assets from GitHub, falls back to the releases page */
+const RULES={'p-mac':[/\.dmg$/i,/(mac|darwin|osx).*\.zip$/i],'p-win':[/\.exe$/i,/win.*\.zip$/i],'p-lin':[/\.appimage$/i,/\.deb$/i]};
+fetch('https://api.github.com/repos/srivatsan2007/VIBENTRA_1/releases/latest').then(r=>r.ok?r.json():null).then(j=>{
+ if(!j||!j.assets)return;
+ const mb=n=>(n/1048576).toFixed(1)+' MB';
+ Object.entries(RULES).forEach(([id,rx])=>{const cards=document.querySelectorAll('#'+id+'>div');rx.forEach((r,i)=>{const a=j.assets.find(x=>r.test(x.name)),c=cards[i];if(!a||!c)return;c.querySelector('a').href=a.browser_download_url;c.querySelector('p').textContent+=' · '+mb(a.size)})});
+ const main=j.assets.find(x=>RULES['p-'+k][0].test(x.name));
+ if(main)document.getElementById('dlmain').href=main.browser_download_url;
+ if(j.tag_name)document.getElementById('rel').textContent='Direct GitHub releases · '+j.tag_name;
+}).catch(()=>{});
+document.querySelectorAll('img').forEach(i=>i.addEventListener('error',()=>i.classList.add('broken')));
+/* lightbox */
+const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+document.querySelectorAll('img.zoom').forEach(i=>i.addEventListener('click',()=>{lbi.src=i.src;lbi.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+/* reveal */
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+</script>
+</body>
+</html>
